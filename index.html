@@ -103,6 +103,10 @@
                         <i data-lucide="git-compare-arrows" class="w-3.5 h-3.5"></i>
                         Confronto Anagrafiche
                     </button>
+                    <button type="button" id="navPillXml" onclick="navigateTo('xml')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-orange-100 hover:text-white hover:bg-white/10">
+                        <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+                        Ispezione XML &rarr; XLSX
+                    </button>
                 </nav>
 
                 <button type="button" id="backToHomeBtn" onclick="navigateTo('home')" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#28333a] hover:bg-[#1f282e] text-[#faf6ee] border border-white/15 shadow-sm transition-all active:scale-95">
@@ -134,7 +138,7 @@
             </div>
 
             <!-- 2 Grandi Card Affiancate -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto pt-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto pt-2">
 
                 <!-- Card 1: Convertitore XLSX -> CSV -->
                 <div onclick="navigateTo('converter')" class="group bg-[#fffdf9] rounded-2xl border-2 border-[#e6dac3] hover:border-[#ea580c] shadow-sm hover:shadow-xl hover:shadow-orange-900/10 p-6 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-200 relative overflow-hidden">
@@ -219,6 +223,45 @@
 
                     <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-[#faf6ee] bg-[#28333a] group-hover:bg-[#1f282e] shadow-sm transition-colors">
                         <span>Apri Confronto</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Card 3: Ispezione Tracciati XML -> XLSX -->
+                <div onclick="navigateTo('xml')" class="group bg-[#fffdf9] rounded-2xl border-2 border-[#e6dac3] hover:border-[#ea580c] shadow-sm hover:shadow-xl hover:shadow-orange-900/10 p-6 sm:p-8 flex flex-col justify-between cursor-pointer transition-all duration-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-orange-100/80 to-transparent rounded-bl-full pointer-events-none"></div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ea580c] to-[#28333a] text-white flex items-center justify-center shadow-md shadow-orange-900/20 group-hover:scale-105 transition-transform">
+                                <i data-lucide="file-code-2" class="w-7 h-7"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#9a3412] bg-orange-100 border border-orange-300 px-3 py-1 rounded-full">
+                                Funzione 3 • XML &rarr; XLSX
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#28333a] group-hover:text-[#c2410c] transition-colors mb-2.5">
+                            Lettura XML &rarr; Excel (.XLSX)
+                        </h3>
+                        <p class="text-sm text-[#28333a]/85 leading-relaxed mb-5">
+                            Carica un tracciato XML (es. flussi farmaceutica/erogazioni) per estrarre in tabella tutti i campi (attributi e nodi) con il relativo contenuto ed esportarli in Excel.
+                        </p>
+
+                        <ul class="space-y-2 text-xs text-[#28333a]/85 mb-6 border-t border-[#e6dac3] pt-4">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#ea580c] shrink-0"></i>
+                                <span>Appiattimento gerarchico <strong>REGIONE &rarr; FARMACO</strong></span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#ea580c] shrink-0"></i>
+                                <span>Rimozione file rapida ed <strong>export .XLSX</strong> formattato</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#ea580c] group-hover:bg-[#c2410c] shadow-sm transition-colors">
+                        <span>Apri Ispezione XML</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                     </button>
                 </div>
@@ -388,6 +431,7 @@
                                         <option value="remove_char">Rimuovi un determinato carattere</option>
                                         <option value="remove_start_n">Rimuovi N caratteri all'inizio</option>
                                         <option value="remove_end_n">Rimuovi N caratteri alla fine</option>
+                                        <option value="pad_zero_if_shorter">Completa con 0 all'inizio fino a lunghezza N</option>
                                     </select>
                                     <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-[#28333a]/70">
                                         <i data-lucide="chevron-down" class="w-4 h-4"></i>
@@ -577,12 +621,101 @@
                     <!-- Lista dettagliata avvisi -->
                     <div id="warningsListBox" class="hidden mt-4 pt-3.5 border-t border-[#e6dac3]">
                         <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-3.5">
-                            <p class="text-xs font-semibold text-amber-900 flex items-center gap-1.5 mb-1.5">
-                                <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
-                                Diagnostica e controlli di validazione:
-                            </p>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <p class="text-xs font-semibold text-amber-900 flex items-center gap-1.5">
+                                    <i data-lucide="info" class="w-4 h-4 text-amber-600"></i>
+                                    Diagnostica e controlli di validazione:
+                                </p>
+                                <button type="button" id="openPreExportValidatorBtn" onclick="togglePreExportValidatorPanel(true)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#28333a] hover:bg-[#1f282e] text-orange-300 shadow-2xs transition-colors">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                                    Ispeziona anomalie (<span id="anomalyCountBadge">0</span>)
+                                </button>
+                            </div>
                             <ul id="warningsList" class="text-xs text-amber-800 space-y-1 max-h-28 overflow-y-auto pl-5 list-disc">
                             </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STRUMENTO DI VALIDAZIONE PRE-ESPORTAZIONE -->
+                <div id="preExportValidatorCard" class="bg-[#fffdf9] rounded-2xl shadow-sm border-2 border-[#28333a]/20 p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[#e6dac3]">
+                        <div class="flex items-start sm:items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#28333a] text-orange-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="scan-search" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-[#28333a]">Strumento di Validazione Pre-Esportazione</h3>
+                                    <span id="preExportStatusPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                        Verifica pronta
+                                    </span>
+                                </div>
+                                <p class="text-xs text-[#28333a]/75 mt-0.5">
+                                    Controlla date <code class="font-mono">AAAA-MM-GG</code>, valori grezzi Excel e righe specifiche (es. riga 14879) prima di generare il CSV.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Ricerca diretta riga / codice / data -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="relative">
+                                <i data-lucide="hash" class="w-3.5 h-3.5 text-[#28333a]/50 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="number" id="jumpToRowInput" min="1" placeholder="Vai a riga (es. 14879)" class="w-44 pl-8 pr-2.5 py-1.5 text-xs font-mono bg-[#faf6ee] border border-[#d8c9ad] text-[#28333a] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ea580c]">
+                            </div>
+                            <button type="button" id="jumpToRowBtn" onclick="inspectSpecificRow()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#28333a] hover:bg-[#1f282e] text-[#faf6ee] transition-colors">
+                                <i data-lucide="crosshair" class="w-3.5 h-3.5 text-orange-300"></i>
+                                Verifica riga
+                            </button>
+                            <button type="button" id="toggleValidatorDetailsBtn" onclick="togglePreExportValidatorPanel()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#f3ebd9] hover:bg-[#e6dac3] text-[#28333a] border border-[#d8c9ad] transition-colors">
+                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                                <span id="toggleValidatorDetailsLabel">Mostra dettagli</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Box Dettaglio Riga Ispezionata (es. 14879) -->
+                    <div id="inspectedRowBox" class="hidden bg-[#faf6ee] border border-[#d8c9ad] rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <p id="inspectedRowTitle" class="text-xs font-extrabold text-[#28333a] uppercase tracking-wider">Ispezione Riga</p>
+                            <button type="button" onclick="document.getElementById('inspectedRowBox').classList.add('hidden')" class="text-xs font-semibold text-[#28333a]/60 hover:text-[#28333a]">Chiudi</button>
+                        </div>
+                        <div id="inspectedRowContent" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs font-mono"></div>
+                    </div>
+
+                    <!-- Pannello Espanso Anomalie Date & Validazione -->
+                    <div id="preExportValidatorDetails" class="hidden space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#faf6ee] px-3.5 py-2.5 rounded-xl border border-[#e6dac3]">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-[#28333a]">Filtro righe:</span>
+                                <button type="button" id="valFilterAnomaliesBtn" onclick="setValidatorFilter('ANOMALIES')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#ea580c] text-white">
+                                    Solo anomalie (<span id="valCountAnomalies">0</span>)
+                                </button>
+                                <button type="button" id="valFilterDateFormatBtn" onclick="setValidatorFilter('DATE_FORMAT')" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#f3ebd9] text-[#28333a] border border-[#d8c9ad]">
+                                    Errori formato data (<span id="valCountDateErr">0</span>)
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-[#28333a]/70">
+                                Controlla se la data in Excel ha spazi invisibili, formato testo o seriale diverso da <code class="font-mono">AAAA-MM-GG</code>.
+                            </p>
+                        </div>
+
+                        <div class="overflow-x-auto max-h-64 rounded-xl border border-[#e6dac3]">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-[#f3ebd9] sticky top-0 border-b border-[#e6dac3]">
+                                    <tr class="text-[11px] font-bold text-[#28333a] uppercase tracking-wider">
+                                        <th class="py-2 px-3">Riga Excel</th>
+                                        <th class="py-2 px-3">Codice</th>
+                                        <th class="py-2 px-3">Inizio Val. (CSV)</th>
+                                        <th class="py-2 px-3">Raw Excel Inizio</th>
+                                        <th class="py-2 px-3">Fine Val. (CSV)</th>
+                                        <th class="py-2 px-3">Raw Excel Fine</th>
+                                        <th class="py-2 px-3">Esito Controllo</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="validatorTableBody" class="divide-y divide-[#e6dac3]/80 text-xs font-mono bg-[#fffdf9]">
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -973,6 +1106,234 @@
             </div>
         </section>
 
+        <!-- ===================================================================== -->
+        <!-- VISTA 3: MODULO LETTURA TRACCIATI XML -> ESPORTAZIONE XLSX            -->
+        <!-- ===================================================================== -->
+        <section id="viewXml" class="hidden space-y-6">
+
+            <!-- Intestazione Modulo 3 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-[#28333a] flex items-center gap-2.5">
+                        <span class="w-2 h-6 rounded-full bg-[#ea580c]"></span>
+                        Lettura Tracciati XML &rarr; Esportazione Excel (.XLSX)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#28333a]/80 mt-0.5">
+                        Carica un file XML per visualizzare in forma tabellare ogni campo (attributi e valori) e il suo contenuto, con esportazione diretta in formato <code class="font-mono text-xs bg-[#f3ebd9] px-1.5 py-0.5 rounded text-[#9a3412]">.xlsx</code>.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <button id="loadXmlDemoBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#9a3412] hover:bg-orange-200/70 bg-orange-100 border border-orange-300 px-3.5 py-2 rounded-xl transition-colors">
+                        <i data-lucide="file-code" class="w-4 h-4 text-[#ea580c]"></i>
+                        Carica Esempio XML (DIRETTA)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Box Caricamento & Controlli XML -->
+            <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e6dac3] p-5 sm:p-6 space-y-5">
+                <div id="xmlDropZone" class="border-2 border-dashed border-orange-300 hover:border-[#ea580c] rounded-xl p-6 text-center cursor-pointer transition-all bg-[#faf6ee] hover:bg-orange-50/80 group">
+                    <input type="file" id="xmlFileInput" accept=".xml,text/xml,application/xml" class="hidden">
+                    <div class="mx-auto w-12 h-12 rounded-full bg-[#ea580c] shadow-sm flex items-center justify-center text-white group-hover:scale-105 transition-transform mb-3">
+                        <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-[#28333a]">
+                        Trascina qui il file <span class="text-[#c2410c] underline">.xml</span> inviato dal cliente
+                    </p>
+                    <p class="text-xs text-[#28333a]/70 mt-1">
+                        oppure <span class="underline text-[#c2410c] font-semibold">clicca per selezionarlo</span> • Conserva zeri iniziali (codici farmaco, targature, prescrizioni)
+                    </p>
+                </div>
+
+                <!-- Info File XML Caricato + Pulsante Rimuovi File -->
+                <div id="xmlFileInfoBar" class="hidden p-3.5 rounded-xl bg-orange-50 border border-orange-300 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-[#ea580c] text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="xmlLoadedFileName" class="text-sm font-bold text-[#28333a] truncate">tracciato.xml</p>
+                            <p id="xmlLoadedFileMeta" class="text-xs text-[#28333a]/75">Dimensione • Nodi e campi rilevati</p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="xmlRemoveFileBtn" onclick="resetXmlFile()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-xs transition-all active:scale-95" title="Rimuovi il file XML caricato per inserirne uno nuovo">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        Elimina file XML
+                    </button>
+                </div>
+
+                <!-- Opzioni di Estrazione & Filtro -->
+                <div id="xmlOptionsBar" class="hidden pt-4 border-t border-[#e6dac3] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex rounded-xl bg-[#f3ebd9] p-1 border border-[#d8c9ad]">
+                            <button type="button" id="xmlModeSampleBtn" onclick="setXmlExtractionMode('sample')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] text-white shadow-xs transition-all">
+                                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                                5 righe casuali (base)
+                            </button>
+                            <button type="button" id="xmlModeAllBtn" onclick="setXmlExtractionMode('all')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#28333a]/80 hover:text-[#28333a] transition-all">
+                                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                                Tutte le righe (<span id="xmlTotalRecordsBtnCount">0</span>)
+                            </button>
+                        </div>
+
+                        <button type="button" id="xmlResampleBtn" onclick="resampleXmlRows()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#fffdf9] hover:bg-orange-50 text-[#9a3412] border border-orange-300 transition-all active:scale-95" title="Estrai un nuovo campione di 5 righe casuali">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#ea580c]"></i>
+                            Nuove 5 casuali
+                        </button>
+
+                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#28333a] cursor-pointer">
+                            <input type="checkbox" id="xmlIncludeFullPath" checked class="w-4 h-4 accent-[#ea580c] rounded">
+                            <span>Includi colonna percorso gerarchico (<code class="font-mono">PERCORSO_XML</code>)</span>
+                        </label>
+                    </div>
+
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-[#28333a]/50 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="xmlSearchInput" placeholder="Filtra per codice, assistito, farmaco..." class="w-full sm:w-72 pl-9 pr-3 py-2 text-xs sm:text-sm bg-[#faf6ee] border border-[#d8c9ad] text-[#28333a] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ea580c]">
+                    </div>
+                </div>
+
+                <!-- Barra Filtro Interattivo Nome Campo (Menù a Tendina + Ricerca Parziale/Interna) -->
+                <div id="xmlFieldFilterBar" class="hidden pt-4 border-t border-[#e6dac3] flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+                        <label for="xmlFieldFilterInput" class="text-xs font-bold text-[#28333a] flex items-center gap-1.5 whitespace-nowrap">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-[#ea580c]"></i>
+                            Nome campo (tendina filtrabile):
+                        </label>
+
+                        <div class="relative flex-1 max-w-md" id="xmlFieldComboboxWrapper">
+                            <div class="relative flex items-center">
+                                <input
+                                    type="text"
+                                    id="xmlFieldFilterInput"
+                                    autocomplete="off"
+                                    placeholder="Scrivi anche una parola interna (es. farmaco, costo, ass)..."
+                                    class="w-full pl-3 pr-16 py-2 text-xs sm:text-sm font-mono bg-[#faf6ee] border border-[#d8c9ad] text-[#28333a] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ea580c]"
+                                >
+                                <button
+                                    type="button"
+                                    id="xmlFieldClearBtn"
+                                    onclick="clearXmlFieldFilter()"
+                                    class="hidden absolute right-8 text-[#28333a]/50 hover:text-rose-600 p-1 rounded transition-colors"
+                                    title="Ripristina tutti i campi"
+                                >
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="xmlFieldDropdownToggleBtn"
+                                    onclick="toggleXmlFieldDropdown()"
+                                    class="absolute right-2 text-[#28333a]/70 hover:text-[#28333a] p-1 rounded transition-colors"
+                                    title="Apri/chiudi elenco campi"
+                                >
+                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Menù a tendina dinamico con i nomi dei campi che contengono le lettere/parole digitate -->
+                            <div
+                                id="xmlFieldDropdownMenu"
+                                class="hidden absolute left-0 right-0 mt-1.5 bg-[#fffdf9] border-2 border-[#ea580c] rounded-xl shadow-xl max-h-60 overflow-y-auto z-40 divide-y divide-[#f3ebd9]"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs">
+                        <span id="xmlActiveFieldBadge" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-orange-100 text-[#9a3412] border border-orange-300">
+                            Tutti i campi
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risultati XML: KPI, Tabella Campi & Contenuti, Card Esportazione XLSX -->
+            <div id="xmlResultsSection" class="hidden space-y-6">
+
+                <!-- KPI Sintesi -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-[#fffdf9] rounded-2xl border border-[#e6dac3] p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-[#28333a]/65">Righe Estratte (Modalità Attiva)</p>
+                            <p id="xmlStatRows" class="text-2xl font-extrabold text-[#28333a] mt-1">0</p>
+                            <p id="xmlStatTotalHint" class="text-[11px] text-[#28333a]/65 mt-0.5">su 0 totali nel file XML</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#ea580c] flex items-center justify-center">
+                            <i data-lucide="rows-3" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffdf9] rounded-2xl border border-[#e6dac3] p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-[#28333a]/65">Campi / Attributi Rilevati</p>
+                            <p id="xmlStatCols" class="text-2xl font-extrabold text-[#28333a] mt-1">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-[#28333a] text-orange-300 flex items-center justify-center">
+                            <i data-lucide="columns-3" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#fffdf9] rounded-2xl border border-[#e6dac3] p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-[#28333a]/65">Righe Visualizzate</p>
+                            <p id="xmlStatFiltered" class="text-2xl font-extrabold text-[#c2410c] mt-1">0</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#9a3412] flex items-center justify-center">
+                            <i data-lucide="table-2" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabella Campi e Contenuto -->
+                <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e6dac3] overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-[#e6dac3] flex items-center justify-between bg-[#faf6ee]">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-[#ea580c]"></i>
+                            <h3 class="text-sm font-bold text-[#28333a]">Anteprima Campi XML e Relativo Contenuto</h3>
+                        </div>
+                        <span id="xmlPreviewLimitLabel" class="text-xs text-[#28333a]/70 font-medium">Anteprima prime 150 righe</span>
+                    </div>
+
+                    <div class="overflow-x-auto max-h-[520px]">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-[#f3ebd9] sticky top-0 z-10 border-b border-[#e6dac3]">
+                                <tr id="xmlTableHead" class="text-[11px] font-bold text-[#28333a] uppercase tracking-wider"></tr>
+                            </thead>
+                            <tbody id="xmlTableBody" class="divide-y divide-[#f3ebd9] text-xs font-mono text-[#28333a]"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card Esportazione XLSX -->
+                <div class="bg-gradient-to-r from-orange-100/90 via-[#fffdf9] to-[#f3ebd9] rounded-2xl border-2 border-orange-300 shadow-md p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-[#ea580c] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-[#28333a]">Esporta Campi e Contenuto in Excel (.XLSX)</h3>
+                            <p id="xmlExportScopeDesc" class="text-xs text-[#28333a]/80 mt-0.5">
+                                Esporta le <strong>5 righe casuali</strong> attualmente estratte (puoi passare a tutte le righe in qualsiasi momento).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <div class="flex items-center bg-[#fffdf9] border-2 border-[#d8c9ad] focus-within:border-[#ea580c] rounded-xl px-3.5 py-2 transition-all">
+                            <i data-lucide="file-text" class="w-4 h-4 text-[#ea580c] mr-2 shrink-0"></i>
+                            <input type="text" id="xmlOutputFileName" class="bg-transparent text-xs sm:text-sm font-mono font-semibold text-[#28333a] focus:outline-none w-full sm:w-64" placeholder="estrazione_xml.xlsx">
+                        </div>
+
+                        <button id="exportXmlXlsxBtn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-extrabold text-white bg-[#ea580c] hover:bg-[#c2410c] shadow-md shadow-orange-600/20 transition-all active:scale-95 whitespace-nowrap">
+                            <i data-lucide="download" class="w-5 h-5"></i>
+                            <span id="exportXmlXlsxBtnLabel">Esporta 5 righe (.XLSX)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -998,12 +1359,16 @@
         const navPillHome = document.getElementById('navPillHome');
         const navPillConverter = document.getElementById('navPillConverter');
         const navPillCompare = document.getElementById('navPillCompare');
+        const navPillXml = document.getElementById('navPillXml');
         const backToHomeBtn = document.getElementById('backToHomeBtn');
+
+        const viewXml = document.getElementById('viewXml');
 
         function navigateTo(target) {
             viewHome.classList.add('hidden');
             viewConverter.classList.add('hidden');
             viewCompare.classList.add('hidden');
+            viewXml.classList.add('hidden');
 
             const inactivePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-orange-100 hover:text-white hover:bg-white/10';
             const activePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#ea580c] text-white shadow-xs';
@@ -1011,6 +1376,7 @@
             navPillHome.className = inactivePillClass;
             navPillConverter.className = inactivePillClass;
             navPillCompare.className = inactivePillClass;
+            navPillXml.className = inactivePillClass;
 
             if (target === 'converter') {
                 viewConverter.classList.remove('hidden');
@@ -1019,6 +1385,10 @@
             } else if (target === 'compare') {
                 viewCompare.classList.remove('hidden');
                 navPillCompare.className = activePillClass;
+                backToHomeBtn.classList.remove('hidden');
+            } else if (target === 'xml') {
+                viewXml.classList.remove('hidden');
+                navPillXml.className = activePillClass;
                 backToHomeBtn.classList.remove('hidden');
             } else {
                 viewHome.classList.remove('hidden');
@@ -1159,6 +1529,8 @@
         let currentWorkbook = null;
         let currentFileName = "";
         let generatedCsvString = "";
+        let lastProcessedRows = [];
+        let currentValidatorFilter = 'ANOMALIES';
 
         // Pipeline regole massive sulla colonna CODICE (Colonna 1)
         // Oggetto regola: { id, type, param, label }
@@ -1268,6 +1640,13 @@
                     }
                     return s;
                 }
+                case 'pad_zero_if_shorter': {
+                    const minLen = parseInt(rule.param, 10);
+                    if (!isNaN(minLen) && minLen > 0 && s.length < minLen) {
+                        return s.padStart(minLen, '0');
+                    }
+                    return s;
+                }
                 default:
                     return s;
             }
@@ -1345,6 +1724,17 @@
                     codeRuleParamInput.value = '2';
                 }
                 codeRuleParamInput.placeholder = 'Es. 2';
+            } else if (type === 'pad_zero_if_shorter') {
+                codeRuleParamWrapper.classList.remove('hidden');
+                codeRuleBtnWrapper.className = 'sm:col-span-5';
+                codeRuleParamLabel.textContent = 'Lunghezza target (aggiunge 0 mancanti):';
+                codeRuleParamInput.type = 'number';
+                codeRuleParamInput.min = '1';
+                codeRuleParamInput.max = '50';
+                if (!codeRuleParamInput.value || isNaN(Number(codeRuleParamInput.value))) {
+                    codeRuleParamInput.value = '9';
+                }
+                codeRuleParamInput.placeholder = 'Es. 9';
             }
 
             updateCodeLiveSimulation();
@@ -1357,6 +1747,7 @@
             let sampleBase = '19092201';
             if (type === 'remove_all_dots') sampleBase = '190.922.01';
             if (type === 'remove_char') sampleBase = `190${param || '-'}92201`;
+            if (type === 'pad_zero_if_shorter') sampleBase = '42510040';
 
             // Se ci sono già dati caricati, usa il primo codice reale
             if (currentWorkbook && sheetSelector.value) {
@@ -1426,6 +1817,13 @@
                     return;
                 }
                 label = `Rimuovi ultimi ${n} caratteri`;
+            } else if (type === 'pad_zero_if_shorter') {
+                const minLen = parseInt(rawParam, 10);
+                if (isNaN(minLen) || minLen < 1) {
+                    showToast('Inserisci una lunghezza target valida (es. 9).', 'warning');
+                    return;
+                }
+                label = `Completa con 0 all'inizio fino a ${minLen} caratteri`;
             }
 
             codeTransformRules.push({
@@ -1747,6 +2145,16 @@
             return `"${str.replace(/"/g, '""')}"`;
         }
 
+        function formatCodeWithQuotes(value) {
+            const str = value === null || value === undefined ? '' : String(value).trim();
+            if (!str) return '';
+            const hasOuterDouble = str.startsWith('"') && str.endsWith('"') && str.length >= 2;
+            const hasOuterSingle = str.startsWith("'") && str.endsWith("'") && str.length >= 2;
+            return hasOuterDouble
+                ? str.slice(1, -1)
+                : (hasOuterSingle ? str.slice(1, -1) : str);
+        }
+
         function processSelectedSheet() {
             const sheetName = sheetSelector.value;
             const worksheet = currentWorkbook.Sheets[sheetName];
@@ -1770,17 +2178,17 @@
             const rawRows = [];
             let maxDetectedCols = 0;
 
-            // Legge rigorosamente fino alla colonna necessaria:
-            // - 3 colonne (indici 0, 1, 2: CODICE, DESCRIZIONE, CODICE PADRE) se optThreeColsWithParent è attivo
-            // - 5 colonne (indici 0..4) altrimenti
-            const targetColsCount = threeColsWithParent ? 3 : 5;
+            // Se optThreeColsWithParent è attivo: legge le prime 3 colonne (0: CODICE, 1: DESCRIZIONE, 2: CODICE PADRE).
+            // Se optThreeColsWithParent NON è attivo: impone la lettura delle sole prime 2 colonne (0: CODICE, 1: DESCRIZIONE)
+            // (più le colonne 3-4 solo se si è in modalità lettura date da Excel), senza trattare la colonna 2 come codice padre.
+            const sourceInputCols = threeColsWithParent ? 3 : (dateMode === 'read_excel' ? 5 : 2);
+            const scanEndCol = Math.max(range.e.c, sourceInputCols - 1);
 
             for (let R = range.s.r; R <= range.e.r; ++R) {
                 const rowCells = [];
                 let rowHasContent = false;
-                const endCol = Math.max(range.e.c, targetColsCount - 1);
 
-                for (let C = 0; C <= endCol; ++C) {
+                for (let C = 0; C <= scanEndCol; ++C) {
                     const cellAddress = XLSX.utils.encode_cell({ r: R, c: C });
                     const cellObj = worksheet[cellAddress];
                     let val = extractCellString(cellObj);
@@ -1808,23 +2216,24 @@
 
             const warnings = [];
             if (threeColsWithParent) {
+                warnings.push('Modalità 3 colonne attiva: vengono lette Col. 1 (CODICE), Col. 2 (DESCRIZIONE) e Col. 3 (CODICE PADRE) dal file Excel.');
                 if (maxDetectedCols > 3) {
-                    warnings.push(`Modalità 3 colonne attiva: rilevate ${maxDetectedCols} colonne nel file Excel, verranno lette solo le prime 3 (CODICE, DESCRIZIONE, CODICE PADRE) e completate con le date.`);
+                    warnings.push(`Rilevate ${maxDetectedCols} colonne nel file Excel: verranno considerate solo le prime 3 colonne e completate le 2 date.`);
                 }
-            } else if (maxDetectedCols > 5) {
-                warnings.push(`Rilevate ${maxDetectedCols} colonne nel file Excel: verranno esportate solo le prime 5 colonne come da tracciato.`);
+            } else {
+                warnings.push('Modalità 2 colonne attiva (senza CODICE PADRE): vengono lette solo Col. 1 (CODICE) e Col. 2 (DESCRIZIONE); il campo CODICE PADRE resta vuoto.');
             }
 
             const firstRowStrings = rawRows[0].slice(0, 5).map(c => c.val);
 
             const headerRow = forceHeader
-                ? [...STANDARD_HEADERS]
+                ? [formatCodeWithQuotes(STANDARD_HEADERS[0]), ...STANDARD_HEADERS.slice(1)]
                 : [
-                    firstRowStrings[0] || STANDARD_HEADERS[0],
+                    formatCodeWithQuotes(firstRowStrings[0] || STANDARD_HEADERS[0]),
                     sanitizeDescriptionField(firstRowStrings[1] || STANDARD_HEADERS[1]),
-                    firstRowStrings[2] || STANDARD_HEADERS[2],
-                    threeColsWithParent ? STANDARD_HEADERS[3] : (firstRowStrings[3] || STANDARD_HEADERS[3]),
-                    threeColsWithParent ? STANDARD_HEADERS[4] : (firstRowStrings[4] || STANDARD_HEADERS[4])
+                    threeColsWithParent ? (firstRowStrings[2] || STANDARD_HEADERS[2]) : '',
+                    (!threeColsWithParent && dateMode === 'read_excel') ? (firstRowStrings[3] || STANDARD_HEADERS[3]) : STANDARD_HEADERS[3],
+                    (!threeColsWithParent && dateMode === 'read_excel') ? (firstRowStrings[4] || STANDARD_HEADERS[4]) : STANDARD_HEADERS[4]
                 ];
 
             const processedDataRows = [];
@@ -1843,8 +2252,9 @@
                 const rawCol0 = r[0] ? r[0].val : '';
                 const rawCol1 = r[1] ? r[1].val : '';
 
-                // Colonna 1: CODICE + Trasformazioni Massive
-                const finalCol0 = applyCodePipeline(rawCol0);
+                // Colonna 1: CODICE + Trasformazioni Massive (senza doppi apici forzati)
+                const pipedCol0 = applyCodePipeline(rawCol0);
+                const finalCol0 = formatCodeWithQuotes(pipedCol0);
                 const col0Modified = rawCol0 !== finalCol0;
 
                 // Controllo duplicati sulla Colonna 1 (CODICE)
@@ -1874,17 +2284,17 @@
                     sanitizedDescCount++;
                     anyHighlightApplied = true;
                 }
-                // Colonna 3: CODICE PADRE (indice 2) - mai sovrascritta con date
-                const rawCol2 = (!threeColsWithParent && r[2]) ? r[2].val : (r[2] ? r[2].val : '');
-                const col2 = isValidIsoDate(rawCol2) ? '' : rawCol2;
+                // Colonna 3: CODICE PADRE (indice 2) - valorizzato SOLO se il flag 3 colonne è attivo
+                const rawCol2 = (threeColsWithParent && r[2]) ? r[2].val : '';
+                const col2 = (threeColsWithParent && !isValidIsoDate(rawCol2)) ? rawCol2 : '';
+                const col2Modified = threeColsWithParent && col2 !== '';
+                if (col2Modified) {
+                    anyHighlightApplied = true;
+                }
 
                 // Colonne 4 e 5: DATE (se il flag 3 colonne è attivo, nel file Excel non ci sono date quindi partono vuote)
-                const excelCol3 = (!threeColsWithParent && r[3]) ? normalizeDateValue(r[3].val, r[3]?.cellObj) : '';
-                const excelCol4 = (!threeColsWithParent && r[4]) ? normalizeDateValue(r[4].val, r[4]?.cellObj) : '';
-
-                let finalCol3 = excelCol3;
-                let finalCol4 = excelCol4;
-                let col3Overridden = false;
+                const excelCol3 = (!threeColsWithParent && dateMode === 'read_excel' && r[3]) ? normalizeDateValue(r[3].val, r[3]?.cellObj) : '';
+                const excelCol4 = (!threeColsWithParent && dateMode === 'read_excel' && r[4]) ? normalizeDateValue(r[4].val, r[4]?.cellObj) : '';
                 let col4Overridden = false;
 
                 if (dateMode === 'overwrite_all') {
@@ -1907,35 +2317,61 @@
                     anyHighlightApplied = true;
                 }
 
-                if (!finalCol0) warnings.push(`Riga ${excelRowNum}: campo "CODICE" vuoto.`);
-                if (!finalCol1) warnings.push(`Riga ${excelRowNum}: campo "DESCRIZIONE" vuoto.`);
+                const rowIssues = [];
+
+                if (!finalCol0) {
+                    const msg = `Riga ${excelRowNum}: campo "CODICE" vuoto.`;
+                    warnings.push(msg);
+                    rowIssues.push('CODICE vuoto');
+                }
+                if (!finalCol1) {
+                    const msg = `Riga ${excelRowNum}: campo "DESCRIZIONE" vuoto.`;
+                    warnings.push(msg);
+                    rowIssues.push('DESCRIZIONE vuota');
+                }
 
                 if (!finalCol3) {
-                    warnings.push(`Riga ${excelRowNum}: "INIZIO_VALIDITA'" mancante.`);
+                    const msg = `Riga ${excelRowNum}: "INIZIO_VALIDITA'" mancante.`;
+                    warnings.push(msg);
+                    rowIssues.push("INIZIO_VALIDITA' mancante");
                 } else if (!isValidIsoDate(finalCol3)) {
-                    warnings.push(`Riga ${excelRowNum}: "INIZIO_VALIDITA'" ("${finalCol3}") non è nel formato AAAA-MM-GG.`);
+                    const msg = `Riga ${excelRowNum}: "INIZIO_VALIDITA'" ("${finalCol3}") non è nel formato AAAA-MM-GG.`;
+                    warnings.push(msg);
+                    rowIssues.push(`Inizio "${finalCol3}" non AAAA-MM-GG`);
                 } else {
                     collectedStartDates.push(finalCol3);
                 }
 
                 if (!finalCol4) {
-                    warnings.push(`Riga ${excelRowNum}: "FINE_VALIDITA'" mancante.`);
+                    const msg = `Riga ${excelRowNum}: "FINE_VALIDITA'" mancante.`;
+                    warnings.push(msg);
+                    rowIssues.push("FINE_VALIDITA' mancante");
                 } else if (!isValidIsoDate(finalCol4)) {
-                    warnings.push(`Riga ${excelRowNum}: "FINE_VALIDITA'" ("${finalCol4}") non è nel formato AAAA-MM-GG.`);
+                    const msg = `Riga ${excelRowNum}: "FINE_VALIDITA'" ("${finalCol4}") non è nel formato AAAA-MM-GG.`;
+                    warnings.push(msg);
+                    rowIssues.push(`Fine "${finalCol4}" non AAAA-MM-GG`);
                 } else {
                     collectedEndDates.push(finalCol4);
                 }
 
                 processedDataRows.push({
+                    rowNum: excelRowNum,
                     values: [finalCol0, finalCol1, col2, finalCol3, finalCol4],
                     rawCol0,
                     rawCol1,
+                    rawCol2,
+                    rawExcelCol3: (!threeColsWithParent && r[3]) ? r[3].val : '',
+                    rawExcelCol4: (!threeColsWithParent && r[4]) ? r[4].val : '',
                     col0Modified,
                     col1Sanitized,
+                    col2Modified,
                     col3Overridden,
-                    col4Overridden
+                    col4Overridden,
+                    rowIssues
                 });
             }
+
+            lastProcessedRows = processedDataRows;
 
             // Costruzione CSV rigoroso: ogni campo tra doppi apici "...", delimitatore virgola ",", newline \n
             const csvLines = [];
@@ -1974,6 +2410,8 @@
             } else {
                 statWarnIconBox.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center';
                 warningsListBox.classList.remove('hidden');
+                const anomalyCountBadge = document.getElementById('anomalyCountBadge');
+                if (anomalyCountBadge) anomalyCountBadge.textContent = warnings.length;
 
                 warningsList.innerHTML = '';
                 warnings.slice(0, 50).forEach(w => {
@@ -1982,6 +2420,8 @@
                     warningsList.appendChild(li);
                 });
             }
+
+            updatePreExportValidatorUI(dataRows);
 
             previewTableHead.innerHTML = `<th class="py-2.5 px-3 text-[#28333a]/50 font-normal w-10">#</th>` +
                 headerRow.map(h => `<th class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(h)}</th>`).join('');
@@ -2001,6 +2441,7 @@
                     const isModified =
                         (cIdx === 0 && rowObj.col0Modified) ||
                         (cIdx === 1 && rowObj.col1Sanitized) ||
+                        (cIdx === 2 && rowObj.col2Modified) ||
                         (cIdx === 3 && rowObj.col3Overridden) ||
                         (cIdx === 4 && rowObj.col4Overridden);
 
@@ -2030,6 +2471,13 @@
                                 <span>ripulita da:</span>
                                 <span class="line-through">${escapeHtml(rowObj.rawCol1)}</span>
                             </div>
+                        </td>`;
+                    }
+
+                    if (cIdx === 2 && rowObj.col2Modified) {
+                        return `<td class="${cellClass}">
+                            <div>${escapeHtml(cell)}</div>
+                            <div class="text-[10px] font-normal text-[#28333a]/60">da Col. 3 Excel</div>
                         </td>`;
                     }
 
@@ -2063,6 +2511,156 @@
                 </tr>`;
             }
             rawCsvLinesBody.innerHTML = rawHtml;
+        }
+
+        function togglePreExportValidatorPanel(forceOpen = null) {
+            const detailsEl = document.getElementById('preExportValidatorDetails');
+            const labelEl = document.getElementById('toggleValidatorDetailsLabel');
+            const shouldOpen = forceOpen !== null ? forceOpen : detailsEl.classList.contains('hidden');
+
+            if (shouldOpen) {
+                detailsEl.classList.remove('hidden');
+                labelEl.textContent = 'Nascondi dettagli';
+                renderValidatorTable();
+            } else {
+                detailsEl.classList.add('hidden');
+                labelEl.textContent = 'Mostra dettagli';
+            }
+        }
+
+        function setValidatorFilter(filterMode) {
+            currentValidatorFilter = filterMode;
+            const btnAnom = document.getElementById('valFilterAnomaliesBtn');
+            const btnDate = document.getElementById('valFilterDateFormatBtn');
+
+            btnAnom.className = filterMode === 'ANOMALIES'
+                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#ea580c] text-white'
+                : 'px-3 py-1 rounded-lg text-xs font-bold bg-[#f3ebd9] text-[#28333a] border border-[#d8c9ad]';
+
+            btnDate.className = filterMode === 'DATE_FORMAT'
+                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#28333a] text-orange-300'
+                : 'px-3 py-1 rounded-lg text-xs font-bold bg-[#f3ebd9] text-[#28333a] border border-[#d8c9ad]';
+
+            renderValidatorTable();
+        }
+
+        function updatePreExportValidatorUI(dataRows) {
+            const pill = document.getElementById('preExportStatusPill');
+            const anomalyRows = dataRows.filter(r => r.rowIssues && r.rowIssues.length > 0);
+            const dateErrRows = dataRows.filter(r => {
+                const d3 = r.values[3];
+                const d4 = r.values[4];
+                return (d3 && !isValidIsoDate(d3)) || (d4 && !isValidIsoDate(d4));
+            });
+
+            document.getElementById('valCountAnomalies').textContent = anomalyRows.length;
+            document.getElementById('valCountDateErr').textContent = dateErrRows.length;
+
+            if (anomalyRows.length === 0) {
+                pill.textContent = 'Nessuna anomalia rilevata';
+                pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+            } else {
+                pill.textContent = `${anomalyRows.length} righe con segnalazioni`;
+                pill.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+            }
+
+            if (!document.getElementById('preExportValidatorDetails').classList.contains('hidden')) {
+                renderValidatorTable();
+            }
+        }
+
+        function renderValidatorTable() {
+            const tbody = document.getElementById('validatorTableBody');
+            if (!tbody) return;
+
+            const filtered = lastProcessedRows.filter(r => {
+                if (currentValidatorFilter === 'DATE_FORMAT') {
+                    const d3 = r.values[3];
+                    const d4 = r.values[4];
+                    return (d3 && !isValidIsoDate(d3)) || (d4 && !isValidIsoDate(d4));
+                }
+                return r.rowIssues && r.rowIssues.length > 0;
+            }).slice(0, 100);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-[#28333a]/65 font-sans">Nessuna riga trovata per questo filtro di validazione.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => {
+                const startVal = r.values[3] || '(vuota)';
+                const endVal = r.values[4] || '(vuota)';
+                const startBad = r.values[3] && !isValidIsoDate(r.values[3]);
+                const endBad = r.values[4] && !isValidIsoDate(r.values[4]);
+
+                return `<tr class="hover:bg-[#faf6ee]">
+                    <td class="py-2 px-3 font-bold text-[#28333a]">
+                        <button type="button" onclick="inspectSpecificRow(${r.rowNum})" class="underline text-[#c2410c] hover:text-[#9a3412]">#${r.rowNum}</button>
+                    </td>
+                    <td class="py-2 px-3 font-bold text-[#28333a]">${escapeHtml(r.values[0] || '(vuoto)')}</td>
+                    <td class="py-2 px-3 ${startBad ? 'text-rose-700 font-bold bg-rose-50' : 'text-[#28333a]'}">${escapeHtml(startVal)}</td>
+                    <td class="py-2 px-3 text-[#28333a]/70">${escapeHtml(r.rawExcelCol3 || '-')}</td>
+                    <td class="py-2 px-3 ${endBad ? 'text-rose-700 font-bold bg-rose-50' : 'text-[#28333a]'}">${escapeHtml(endVal)}</td>
+                    <td class="py-2 px-3 text-[#28333a]/70">${escapeHtml(r.rawExcelCol4 || '-')}</td>
+                    <td class="py-2 px-3 font-sans text-amber-900">${escapeHtml((r.rowIssues || []).join(' • '))}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function inspectSpecificRow(explicitRowNum = null) {
+            const inputEl = document.getElementById('jumpToRowInput');
+            const targetNum = explicitRowNum !== null ? explicitRowNum : parseInt(inputEl.value, 10);
+
+            if (!targetNum || isNaN(targetNum) || targetNum < 1) {
+                showToast('Inserisci un numero di riga valido (es. 14879).', 'warning');
+                return;
+            }
+
+            if (explicitRowNum !== null && inputEl) {
+                inputEl.value = String(explicitRowNum);
+            }
+
+            const found = lastProcessedRows.find(r => r.rowNum === targetNum);
+            const box = document.getElementById('inspectedRowBox');
+            const title = document.getElementById('inspectedRowTitle');
+            const content = document.getElementById('inspectedRowContent');
+
+            box.classList.remove('hidden');
+
+            if (!found) {
+                title.textContent = `Ispezione Riga Excel #${targetNum}`;
+                content.innerHTML = `<div class="sm:col-span-5 text-amber-900 font-sans">Riga #${targetNum} non presente tra le righe dati elaborate (potrebbe essere vuota o oltre l'ultima riga del foglio).</div>`;
+                return;
+            }
+
+            const startIsoOk = found.values[3] && isValidIsoDate(found.values[3]);
+            const endIsoOk = found.values[4] && isValidIsoDate(found.values[4]);
+
+            title.textContent = `Ispezione Riga Excel #${found.rowNum} • ${found.rowIssues.length ? found.rowIssues.join(' | ') : 'Valida'}`;
+            content.innerHTML = `
+                <div class="p-2.5 rounded-lg bg-[#fffdf9] border border-[#e6dac3]">
+                    <div class="text-[10px] font-sans font-bold uppercase text-[#28333a]/60">Codice (Col. 1)</div>
+                    <div class="font-bold text-[#28333a] mt-0.5">${escapeHtml(found.values[0] || '(vuoto)')}</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#fffdf9] border border-[#e6dac3]">
+                    <div class="text-[10px] font-sans font-bold uppercase text-[#28333a]/60">Descrizione (Col. 2)</div>
+                    <div class="text-[#28333a] mt-0.5 truncate" title="${escapeHtml(found.values[1] || '')}">${escapeHtml(found.values[1] || '(vuoto)')}</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#fffdf9] border border-[#e6dac3]">
+                    <div class="text-[10px] font-sans font-bold uppercase text-[#28333a]/60">Codice Padre (Col. 3)</div>
+                    <div class="text-[#28333a] mt-0.5">${escapeHtml(found.values[2] || '(vuoto)')}</div>
+                </div>
+                <div class="p-2.5 rounded-lg ${startIsoOk ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50 border-rose-300'} border">
+                    <div class="text-[10px] font-sans font-bold uppercase text-[#28333a]/70">Inizio Val. (CSV / Raw)</div>
+                    <div class="font-bold mt-0.5 ${startIsoOk ? 'text-emerald-800' : 'text-rose-700'}">${escapeHtml(found.values[3] || '(vuoto)')}</div>
+                    <div class="text-[10px] text-[#28333a]/65">Raw: "${escapeHtml(found.rawExcelCol3)}"</div>
+                </div>
+                <div class="p-2.5 rounded-lg ${endIsoOk ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50 border-rose-300'} border">
+                    <div class="text-[10px] font-sans font-bold uppercase text-[#28333a]/70">Fine Val. (CSV / Raw)</div>
+                    <div class="font-bold mt-0.5 ${endIsoOk ? 'text-emerald-800' : 'text-rose-700'}">${escapeHtml(found.values[4] || '(vuoto)')}</div>
+                    <div class="text-[10px] text-[#28333a]/65">Raw: "${escapeHtml(found.rawExcelCol4)}"</div>
+                </div>
+            `;
         }
 
         copyCsvBtn.addEventListener('click', () => {
@@ -2515,7 +3113,7 @@
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-sans font-extrabold bg-red-100 text-red-900 border border-red-400">- IN MENO (RIMOSSO)</span>`;
 
                 const textColor = isAdded ? 'text-green-950' : 'text-red-950';
-                const c0 = escapeHtml(item.cols[0] || '');
+                const c0 = escapeHtml(formatCodeWithQuotes(item.cols[0] || ''));
                 const c1 = escapeHtml(item.cols[1] || '');
                 const c2 = escapeHtml(item.cols[2] || '');
                 const c3 = escapeHtml(item.cols[3] || '');
@@ -2558,7 +3156,7 @@
                 const rowData = [
                     statoLabel,
                     item.origin,
-                    item.cols[0] || '',
+                    formatCodeWithQuotes(item.cols[0] || ''),
                     item.cols[1] || '',
                     item.cols[2] || '',
                     item.cols[3] || '',
@@ -2611,9 +3209,569 @@
             showToast(`Report Excel "${exportFileName}" esportato con successo!`);
         });
 
-        // Inizializzazione stato UI default al caricamento
-        updateDateSelectUI();
-        updateCodeRuleBuilderUI();
+        // =========================================================================
+        // 5. MODULO 3: LETTURA TRACCIATI XML -> ESPORTAZIONE EXCEL (.XLSX)
+        // =========================================================================
+        let xmlCurrentFileName = '';
+        let xmlExtractedHeaders = [];
+        let xmlExtractedRows = [];
+        let xmlRandomSampleRows = [];
+        let xmlExtractionMode = 'sample'; // 'sample' (5 righe casuali) | 'all' (tutte le righe)
+        let xmlSelectedFieldFilter = ''; // '' = tutti i campi, altrimenti nome esatto del campo selezionato
+
+        const xmlDropZone = document.getElementById('xmlDropZone');
+        const xmlFileInput = document.getElementById('xmlFileInput');
+        const loadXmlDemoBtn = document.getElementById('loadXmlDemoBtn');
+        const xmlFileInfoBar = document.getElementById('xmlFileInfoBar');
+        const xmlLoadedFileName = document.getElementById('xmlLoadedFileName');
+        const xmlLoadedFileMeta = document.getElementById('xmlLoadedFileMeta');
+        const xmlOptionsBar = document.getElementById('xmlOptionsBar');
+        const xmlIncludeFullPath = document.getElementById('xmlIncludeFullPath');
+        const xmlSearchInput = document.getElementById('xmlSearchInput');
+        const xmlResultsSection = document.getElementById('xmlResultsSection');
+        const xmlOutputFileName = document.getElementById('xmlOutputFileName');
+        const exportXmlXlsxBtn = document.getElementById('exportXmlXlsxBtn');
+
+        xmlDropZone.addEventListener('click', () => xmlFileInput.click());
+        xmlDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            xmlDropZone.classList.add('drop-zone-active');
+        });
+        xmlDropZone.addEventListener('dragleave', () => xmlDropZone.classList.remove('drop-zone-active'));
+        xmlDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            xmlDropZone.classList.remove('drop-zone-active');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleXmlFileUpload(e.dataTransfer.files[0]);
+            }
+        });
+        xmlFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleXmlFileUpload(e.target.files[0]);
+            }
+        });
+
+        xmlIncludeFullPath.addEventListener('change', () => {
+            if (xmlExtractedRows.length > 0) {
+                renderXmlTable();
+            }
+        });
+
+        xmlSearchInput.addEventListener('input', () => {
+            if (xmlExtractedRows.length > 0) {
+                renderXmlTable();
+            }
+        });
+
+        const xmlFieldFilterInput = document.getElementById('xmlFieldFilterInput');
+        const xmlFieldDropdownMenu = document.getElementById('xmlFieldDropdownMenu');
+        const xmlFieldClearBtn = document.getElementById('xmlFieldClearBtn');
+
+        /**
+         * Filtra i nomi di campo XML controllando che tutte le parole/lettere digitate
+         * siano presenti nel nome del campo (anche in mezzo al nome o dopo un punto/underscore).
+         */
+        function getMatchingXmlFields(queryText) {
+            const q = String(queryText || '').trim().toLowerCase();
+            if (!q) return xmlExtractedHeaders;
+
+            const tokens = q.split(/\s+/).filter(Boolean);
+            return xmlExtractedHeaders.filter((fieldName) => {
+                const lowerField = fieldName.toLowerCase();
+                return tokens.every((tok) => lowerField.includes(tok));
+            });
+        }
+
+        function renderXmlFieldDropdown() {
+            const matches = getMatchingXmlFields(xmlFieldFilterInput.value);
+
+            let html = `
+                <button
+                    type="button"
+                    onclick="selectXmlFieldFilter('')"
+                    class="w-full text-left px-3.5 py-2 text-xs font-bold flex items-center justify-between hover:bg-orange-50 ${xmlSelectedFieldFilter === '' ? 'bg-orange-100/80 text-[#9a3412]' : 'text-[#28333a]'}"
+                >
+                    <span>Tutti i campi (${xmlExtractedHeaders.length})</span>
+                    <span class="text-[10px] uppercase tracking-wider opacity-70">Reset</span>
+                </button>
+            `;
+
+            if (matches.length === 0) {
+                html += `<div class="px-3.5 py-3 text-xs text-[#28333a]/65 italic">Nessun nome campo corrisponde a "${escapeHtml(xmlFieldFilterInput.value)}".</div>`;
+            } else {
+                html += matches.map((fieldName) => {
+                    const isSelected = xmlSelectedFieldFilter === fieldName;
+                    const rowClass = isSelected
+                        ? 'bg-orange-100 text-[#9a3412] font-bold'
+                        : 'text-[#28333a] hover:bg-[#faf6ee] font-mono';
+                    return `
+                        <button
+                            type="button"
+                            onclick="selectXmlFieldFilter(${JSON.stringify(fieldName)})"
+                            class="w-full text-left px-3.5 py-2 text-xs flex items-center justify-between gap-2 transition-colors ${rowClass}"
+                        >
+                            <span class="font-mono truncate">${escapeHtml(fieldName)}</span>
+                            ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 text-[#ea580c] shrink-0"></i>' : ''}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            xmlFieldDropdownMenu.innerHTML = html;
+            lucide.createIcons({ root: xmlFieldDropdownMenu });
+            xmlFieldDropdownMenu.classList.remove('hidden');
+        }
+
+        function toggleXmlFieldDropdown() {
+            if (xmlExtractedHeaders.length === 0) return;
+            if (xmlFieldDropdownMenu.classList.contains('hidden')) {
+                renderXmlFieldDropdown();
+            } else {
+                xmlFieldDropdownMenu.classList.add('hidden');
+            }
+        }
+
+        function selectXmlFieldFilter(fieldName) {
+            xmlSelectedFieldFilter = fieldName || '';
+            xmlFieldFilterInput.value = xmlSelectedFieldFilter;
+            xmlFieldClearBtn.classList.toggle('hidden', !xmlSelectedFieldFilter && !xmlFieldFilterInput.value.trim());
+            xmlFieldDropdownMenu.classList.add('hidden');
+            updateXmlActiveFieldBadge();
+            renderXmlTable();
+        }
+
+        function clearXmlFieldFilter() {
+            xmlSelectedFieldFilter = '';
+            xmlFieldFilterInput.value = '';
+            xmlFieldClearBtn.classList.add('hidden');
+            updateXmlActiveFieldBadge();
+            renderXmlTable();
+            if (!xmlFieldDropdownMenu.classList.contains('hidden')) {
+                renderXmlFieldDropdown();
+            }
+        }
+
+        function updateXmlActiveFieldBadge() {
+            const badge = document.getElementById('xmlActiveFieldBadge');
+            const typedQuery = xmlFieldFilterInput.value.trim();
+
+            if (xmlSelectedFieldFilter) {
+                badge.textContent = `Campo: ${xmlSelectedFieldFilter}`;
+                badge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold bg-[#ea580c] text-white';
+            } else if (typedQuery) {
+                const matchCount = getMatchingXmlFields(typedQuery).length;
+                badge.textContent = `Filtro "${typedQuery}" (${matchCount} campi)`;
+                badge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold bg-orange-100 text-[#9a3412] border border-orange-300';
+            } else {
+                badge.textContent = `Tutti i campi (${xmlExtractedHeaders.length})`;
+                badge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold bg-orange-100 text-[#9a3412] border border-orange-300';
+            }
+        }
+
+        xmlFieldFilterInput.addEventListener('focus', () => {
+            if (xmlExtractedHeaders.length > 0) {
+                renderXmlFieldDropdown();
+            }
+        });
+
+        xmlFieldFilterInput.addEventListener('input', () => {
+            // Se l'utente modifica il testo manualmente, sblocca l'eventuale selezione fissa precedente
+            xmlSelectedFieldFilter = '';
+            xmlFieldClearBtn.classList.toggle('hidden', !xmlFieldFilterInput.value.trim());
+            updateXmlActiveFieldBadge();
+            if (xmlExtractedHeaders.length > 0) {
+                renderXmlFieldDropdown();
+                renderXmlTable();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('xmlFieldComboboxWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                xmlFieldDropdownMenu.classList.add('hidden');
+            }
+        });
+
+        function handleXmlFileUpload(file) {
+            if (!file.name.toLowerCase().endsWith('.xml') && !file.type.includes('xml')) {
+                showToast('Seleziona un file in formato .xml valido.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const xmlText = String(e.target.result || '');
+                    parseAndDisplayXml(xmlText, file.name, file.size);
+                    showToast(`File XML "${file.name}" caricato e analizzato!`);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Errore durante la lettura o il parsing del file XML.', 'error');
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+        }
+
+        function resetXmlFile() {
+            xmlCurrentFileName = '';
+            xmlExtractedHeaders = [];
+            xmlExtractedRows = [];
+            xmlRandomSampleRows = [];
+            xmlExtractionMode = 'sample';
+            xmlSelectedFieldFilter = '';
+            xmlFileInput.value = '';
+            xmlSearchInput.value = '';
+            xmlFieldFilterInput.value = '';
+            xmlOutputFileName.value = '';
+            xmlFieldClearBtn.classList.add('hidden');
+            xmlFieldDropdownMenu.classList.add('hidden');
+
+            xmlFileInfoBar.classList.add('hidden');
+            xmlOptionsBar.classList.add('hidden');
+            document.getElementById('xmlFieldFilterBar').classList.add('hidden');
+            xmlResultsSection.classList.add('hidden');
+            document.getElementById('xmlTableHead').innerHTML = '';
+            document.getElementById('xmlTableBody').innerHTML = '';
+
+            showToast('File XML eliminato. Puoi caricare un nuovo tracciato.', 'warning');
+        }
+
+        function pickRandomXmlSample(records, sampleSize = 5) {
+            if (!Array.isArray(records) || records.length === 0) return [];
+            const indices = records.map((_, idx) => idx);
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            const selectedIndices = indices.slice(0, Math.min(sampleSize, indices.length)).sort((a, b) => a - b);
+            return selectedIndices.map((idx) => records[idx]);
+        }
+
+        function getActiveXmlRecords() {
+            if (xmlExtractionMode === 'all') {
+                return xmlExtractedRows;
+            }
+            return xmlRandomSampleRows;
+        }
+
+        function updateXmlModeUI() {
+            const sampleBtn = document.getElementById('xmlModeSampleBtn');
+            const allBtn = document.getElementById('xmlModeAllBtn');
+            const resampleBtn = document.getElementById('xmlResampleBtn');
+            const totalHint = document.getElementById('xmlStatTotalHint');
+            const exportDesc = document.getElementById('xmlExportScopeDesc');
+            const exportBtnLabel = document.getElementById('exportXmlXlsxBtnLabel');
+
+            document.getElementById('xmlTotalRecordsBtnCount').textContent = xmlExtractedRows.length.toLocaleString('it-IT');
+
+            if (xmlExtractionMode === 'all') {
+                sampleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#28333a]/80 hover:text-[#28333a] transition-all';
+                allBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] text-white shadow-xs transition-all';
+                resampleBtn.classList.add('hidden');
+                document.getElementById('xmlStatRows').textContent = xmlExtractedRows.length.toLocaleString('it-IT');
+                totalHint.textContent = `estrazione completa (${xmlExtractedRows.length.toLocaleString('it-IT')} righe)`;
+                exportDesc.innerHTML = `Esporta <strong>tutte le ${xmlExtractedRows.length.toLocaleString('it-IT')} righe</strong> estratte dal tracciato XML.`;
+                exportBtnLabel.textContent = 'Esporta tutte (.XLSX)';
+            } else {
+                sampleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ea580c] text-white shadow-xs transition-all';
+                allBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#28333a]/80 hover:text-[#28333a] transition-all';
+                resampleBtn.classList.remove('hidden');
+                document.getElementById('xmlStatRows').textContent = xmlRandomSampleRows.length.toLocaleString('it-IT');
+                totalHint.textContent = `campione casuale su ${xmlExtractedRows.length.toLocaleString('it-IT')} righe totali`;
+                exportDesc.innerHTML = `Esporta le <strong>${xmlRandomSampleRows.length} righe casuali</strong> attualmente estratte (oppure passa a <strong>Tutte le righe</strong>).`;
+                exportBtnLabel.textContent = `Esporta ${xmlRandomSampleRows.length} righe (.XLSX)`;
+            }
+        }
+
+        function setXmlExtractionMode(mode) {
+            if (xmlExtractedRows.length === 0) return;
+            xmlExtractionMode = mode;
+            if (mode === 'sample' && xmlRandomSampleRows.length === 0) {
+                xmlRandomSampleRows = pickRandomXmlSample(xmlExtractedRows, 5);
+            }
+            updateXmlModeUI();
+            renderXmlTable();
+        }
+
+        function resampleXmlRows() {
+            if (xmlExtractedRows.length === 0) return;
+            xmlExtractionMode = 'sample';
+            xmlRandomSampleRows = pickRandomXmlSample(xmlExtractedRows, 5);
+            updateXmlModeUI();
+            renderXmlTable();
+            showToast(`Estratte ${xmlRandomSampleRows.length} nuove righe casuali dal file XML.`);
+        }
+
+        /**
+         * Analizza un documento XML gerarchico appiattendo i nodi foglia/record (es. FARMACO)
+         * ereditando tutti gli attributi e i valori dei nodi antenati (REGIONE, PERIODO, ASL, ecc.).
+         */
+        function parseAndDisplayXml(xmlText, fileName, byteSize) {
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+
+            const parserError = xmlDoc.querySelector('parsererror');
+            if (parserError) {
+                throw new Error('XML malformato o non valido.');
+            }
+
+            const rootEl = xmlDoc.documentElement;
+            if (!rootEl) {
+                throw new Error('Elemento radice XML assente.');
+            }
+
+            const orderedFieldSet = new Set();
+            const records = [];
+
+            function collectElementFields(el, targetObj) {
+                if (el.attributes && el.attributes.length > 0) {
+                    for (let i = 0; i < el.attributes.length; i++) {
+                        const attr = el.attributes[i];
+                        const fieldName = `${el.tagName}.${attr.name}`;
+                        targetObj[fieldName] = String(attr.value ?? '').trim();
+                        orderedFieldSet.add(fieldName);
+                    }
+                }
+
+                // Se l'elemento non ha figli Element, raccoglie eventuale testo diretto
+                const childElements = Array.from(el.children || []);
+                if (childElements.length === 0) {
+                    const textVal = String(el.textContent ?? '').trim();
+                    if (textVal !== '') {
+                        const fieldName = `${el.tagName}.valore`;
+                        targetObj[fieldName] = textVal;
+                        orderedFieldSet.add(fieldName);
+                    }
+                }
+            }
+
+            function traverseNode(el, inheritedContext, pathParts) {
+                const currentPath = [...pathParts, el.tagName];
+                const nextContext = { ...inheritedContext };
+                collectElementFields(el, nextContext);
+
+                const childElements = Array.from(el.children || []);
+                if (childElements.length === 0) {
+                    records.push({
+                        path: currentPath.join(' > '),
+                        data: nextContext
+                    });
+                    return;
+                }
+
+                // Se l'elemento ha figli di tipo record ripetuto (es. FARMACO), scende nei figli
+                childElements.forEach((childEl) => {
+                    traverseNode(childEl, nextContext, currentPath);
+                });
+            }
+
+            traverseNode(rootEl, {}, []);
+
+            if (records.length === 0) {
+                showToast('Nessun dato trovato nel file XML.', 'warning');
+                return;
+            }
+
+            xmlCurrentFileName = fileName;
+            xmlExtractedHeaders = Array.from(orderedFieldSet);
+            xmlExtractedRows = records;
+            xmlRandomSampleRows = pickRandomXmlSample(records, 5);
+            xmlExtractionMode = 'sample';
+            xmlSelectedFieldFilter = '';
+            xmlFieldFilterInput.value = '';
+            xmlFieldClearBtn.classList.add('hidden');
+            updateXmlActiveFieldBadge();
+
+            const sizeKB = (byteSize / 1024).toFixed(1);
+            xmlLoadedFileName.textContent = fileName;
+            xmlLoadedFileMeta.textContent = `${sizeKB} KB • ${records.length} record totali (5 casuali estratti di base) • ${xmlExtractedHeaders.length} campi`;
+
+            xmlFileInfoBar.classList.remove('hidden');
+            xmlOptionsBar.classList.remove('hidden');
+            document.getElementById('xmlFieldFilterBar').classList.remove('hidden');
+            xmlResultsSection.classList.remove('hidden');
+
+            document.getElementById('xmlStatCols').textContent = xmlExtractedHeaders.length.toLocaleString('it-IT');
+            const baseName = fileName.replace(/\.xml$/i, '').trim() || 'estrazione_xml';
+            xmlOutputFileName.value = `${baseName}_estratti.xlsx`;
+
+            updateXmlModeUI();
+            renderXmlTable();
+        }
+
+        function getVisibleXmlHeaders() {
+            const includePath = xmlIncludeFullPath.checked;
+            let activeFields = [];
+
+            if (xmlSelectedFieldFilter) {
+                activeFields = xmlExtractedHeaders.includes(xmlSelectedFieldFilter) ? [xmlSelectedFieldFilter] : [];
+            } else if (xmlFieldFilterInput.value.trim()) {
+                activeFields = getMatchingXmlFields(xmlFieldFilterInput.value);
+            } else {
+                activeFields = [...xmlExtractedHeaders];
+            }
+
+            return includePath ? ['PERCORSO_XML', ...activeFields] : activeFields;
+        }
+
+        function renderXmlTable() {
+            const thead = document.getElementById('xmlTableHead');
+            const tbody = document.getElementById('xmlTableBody');
+            const limitLabel = document.getElementById('xmlPreviewLimitLabel');
+
+            const sourceRecords = getActiveXmlRecords();
+            const visibleHeaders = getVisibleXmlHeaders();
+            const query = xmlSearchInput.value.trim().toLowerCase();
+
+            document.getElementById('xmlStatCols').textContent = xmlSelectedFieldFilter || xmlFieldFilterInput.value.trim()
+                ? `${visibleHeaders.filter(h => h !== 'PERCORSO_XML').length}/${xmlExtractedHeaders.length}`
+                : xmlExtractedHeaders.length.toLocaleString('it-IT');
+
+            const filtered = sourceRecords.filter((rec) => {
+                if (!query) return true;
+                const pathMatch = rec.path.toLowerCase().includes(query);
+                const fieldMatch = visibleHeaders.some((h) => {
+                    if (h === 'PERCORSO_XML') return false;
+                    return String(rec.data[h] ?? '').toLowerCase().includes(query);
+                });
+                return pathMatch || fieldMatch;
+            });
+
+            document.getElementById('xmlStatFiltered').textContent = filtered.length.toLocaleString('it-IT');
+
+            if (visibleHeaders.length === 0) {
+                thead.innerHTML = '';
+                tbody.innerHTML = `<tr><td class="py-8 px-4 text-center text-[#28333a]/65 font-sans text-sm">Nessun campo corrisponde al filtro selezionato.</td></tr>`;
+                limitLabel.textContent = '0 colonne';
+                return;
+            }
+
+            thead.innerHTML = `<th class="py-2.5 px-3 text-[#28333a]/50 font-normal w-10">#</th>` +
+                visibleHeaders.map((h) => `<th class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(h)}</th>`).join('');
+
+            const previewLimit = 150;
+            const rowsToShow = filtered.slice(0, previewLimit);
+            limitLabel.textContent = filtered.length > previewLimit
+                ? `Anteprima prime ${previewLimit} di ${filtered.length} righe (${visibleHeaders.length} col.)`
+                : `${filtered.length} ${filtered.length === 1 ? 'riga' : 'righe'} • ${visibleHeaders.length} ${visibleHeaders.length === 1 ? 'colonna' : 'colonne'}`;
+
+            if (rowsToShow.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${visibleHeaders.length + 1}" class="py-8 px-4 text-center text-[#28333a]/65 font-sans text-sm">Nessun record corrisponde al testo di ricerca.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rowsToShow.map((rec, idx) => {
+                const cellsHtml = visibleHeaders.map((h) => {
+                    const val = h === 'PERCORSO_XML' ? rec.path : String(rec.data[h] ?? '');
+                    const isEmpty = val === '';
+                    return `<td class="py-2 px-3 whitespace-nowrap ${isEmpty ? 'text-[#28333a]/30 italic' : 'text-[#28333a]'}">${isEmpty ? '-' : escapeHtml(val)}</td>`;
+                }).join('');
+
+                return `<tr class="hover:bg-[#faf6ee] transition-colors">
+                    <td class="py-2 px-3 text-[#28333a]/50 select-none">${idx + 1}</td>
+                    ${cellsHtml}
+                </tr>`;
+            }).join('');
+        }
+
+        exportXmlXlsxBtn.addEventListener('click', () => {
+            const sourceRecords = getActiveXmlRecords();
+            if (!sourceRecords || sourceRecords.length === 0) {
+                showToast('Carica prima un file XML valido.', 'warning');
+                return;
+            }
+
+            const headers = getVisibleXmlHeaders();
+            if (headers.length === 0) {
+                showToast('Nessun campo selezionato per l\'esportazione.', 'warning');
+                return;
+            }
+
+            const query = xmlSearchInput.value.trim().toLowerCase();
+            const recordsToExport = sourceRecords.filter((rec) => {
+                if (!query) return true;
+                const pathMatch = rec.path.toLowerCase().includes(query);
+                const fieldMatch = headers.some((h) => {
+                    if (h === 'PERCORSO_XML') return false;
+                    return String(rec.data[h] ?? '').toLowerCase().includes(query);
+                });
+                return pathMatch || fieldMatch;
+            });
+
+            if (recordsToExport.length === 0) {
+                showToast('Nessuna riga da esportare con i filtri attuali.', 'warning');
+                return;
+            }
+
+            const aoa = [headers];
+            recordsToExport.forEach((rec) => {
+                const row = headers.map((h) => (h === 'PERCORSO_XML' ? rec.path : String(rec.data[h] ?? '')));
+                aoa.push(row);
+            });
+
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!cols'] = headers.map((h) => ({ wch: Math.min(Math.max(h.length + 4, 14), 42) }));
+
+            const wbOut = XLSX.utils.book_new();
+            const sheetLabel = xmlExtractionMode === 'all' ? 'Dati_XML_Completi' : 'Campione_5_Righe_XML';
+            XLSX.utils.book_append_sheet(wbOut, ws, sheetLabel);
+
+            const defaultBase = xmlCurrentFileName
+                ? xmlCurrentFileName.replace(/\.xml$/i, '').trim()
+                : 'estrazione_xml';
+            const suffix = xmlExtractionMode === 'all' ? '_completo' : '_5_casuali';
+            let outName = xmlOutputFileName.value.trim() || `${defaultBase}${suffix}.xlsx`;
+            if (!outName.toLowerCase().endsWith('.xlsx')) {
+                outName += '.xlsx';
+            }
+
+            XLSX.writeFile(wbOut, outName);
+            showToast(`Esportate ${recordsToExport.length} righe in "${outName}"!`);
+        });
+
+        function buildXmlDemoString() {
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<dataroot>
+    <REGIONE cod_reg="190" desc_reg="SICILIA">
+        <PERIODO anno="2026" mese="02" flussi="DIRETTA_DI3_AL">
+            <ASL cod_asl="1909" desc_asl="ASP CATANIA">
+                <EROGATORE cod_erog="19092201" desc_erog="OSPEDALE GARIBALDI - CENTRO">
+                    <ASSISTITO id_ass="ASS0001" sesso="F" anno_nascita="1962">
+                        <OPERAZIONE id_cont="CONT001" data_erog="2026-02-10">
+                            <PRESCRIZIONE n_ricetta="0001234567890" data_prescr="2026-02-08">
+                                <PRESCRITTORE cod_prescr="MED101" tipo_prescr="MMG"/>
+                                <FARMACO cod_f="045123018" desc_f="ATORVASTATINA 20MG 30CPR" qta="2" costo_acq="14.80" targatura="0000000000" stat_est="OK"/>
+                                <FARMACO cod_f="038912045" desc_f="RAMIPRIL 5MG 28CPR" qta="1" costo_acq="6.40" targatura="0000000000"/>
+                            </PRESCRIZIONE>
+                        </OPERAZIONE>
+                    </ASSISTITO>
+                    <ASSISTITO id_ass="ASS0002" sesso="M" anno_nascita="1954">
+                        <OPERAZIONE id_cont="CONT002" data_erog="2026-02-14">
+                            <PRESCRIZIONE n_ricetta="0009876543210" data_prescr="2026-02-12">
+                                <PRESCRITTORE cod_prescr="MED204" tipo_prescr="SPEC"/>
+                                <FARMACO cod_f="042345091" desc_f="METFORMINA 850MG 60CPR" qta="3" costo_acq="11.25" targatura="0000000000" stat_est="OK"/>
+                            </PRESCRIZIONE>
+                        </OPERAZIONE>
+                    </ASSISTITO>
+                </EROGATORE>
+            </ASL>
+        </PERIODO>
+    </REGIONE>
+</dataroot>`;
+        }
+
+        if (loadXmlDemoBtn) {
+            loadXmlDemoBtn.addEventListener('click', () => {
+                try {
+                    const demoXml = buildXmlDemoString();
+                    parseAndDisplayXml(demoXml, '190925_000_2026_02_DIRETTA_DI3_AL_DEMO.xml', demoXml.length);
+                    showToast('Esempio XML caricato! Estratte 5 righe casuali di base.');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Errore durante il caricamento dell\'esempio XML.', 'error');
+                }
+            });
+        }
     </script>
 </body>
 </html>
