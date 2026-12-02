@@ -1184,11 +1184,6 @@
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#ea580c]"></i>
                             Nuove 5 casuali
                         </button>
-
-                        <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#28333a] cursor-pointer">
-                            <input type="checkbox" id="xmlIncludeFullPath" checked class="w-4 h-4 accent-[#ea580c] rounded">
-                            <span>Includi colonna percorso gerarchico (<code class="font-mono">PERCORSO_XML</code>)</span>
-                        </label>
                     </div>
 
                     <div class="relative">
@@ -1299,8 +1294,9 @@
 
                     <div class="overflow-x-auto max-h-[520px]">
                         <table class="w-full text-left border-collapse">
-                            <thead class="bg-[#f3ebd9] sticky top-0 z-10 border-b border-[#e6dac3]">
-                                <tr id="xmlTableHead" class="text-[11px] font-bold text-[#28333a] uppercase tracking-wider"></tr>
+                            <thead class="sticky top-0 z-10 border-b border-[#e6dac3]">
+                                <tr id="xmlGroupTableHead" class="text-[11px] font-extrabold uppercase tracking-wider"></tr>
+                                <tr id="xmlTableHead" class="bg-[#f3ebd9] text-[11px] font-bold text-[#28333a] uppercase tracking-wider border-t border-[#e6dac3]"></tr>
                             </thead>
                             <tbody id="xmlTableBody" class="divide-y divide-[#f3ebd9] text-xs font-mono text-[#28333a]"></tbody>
                         </table>
@@ -1348,8 +1344,69 @@
 
     <!-- Logica Applicativa Completa -->
     <script>
-        // Inizializza le icone Lucide
-        lucide.createIcons();
+        // Definizione preventiva di navigateTo e funzioni richiamate da attributi onclick/onchange
+        function navigateTo(target) {
+            const vHome = document.getElementById('viewHome');
+            const vConverter = document.getElementById('viewConverter');
+            const vCompare = document.getElementById('viewCompare');
+            const vXml = document.getElementById('viewXml');
+
+            const pHome = document.getElementById('navPillHome');
+            const pConverter = document.getElementById('navPillConverter');
+            const pCompare = document.getElementById('navPillCompare');
+            const pXml = document.getElementById('navPillXml');
+            const backBtn = document.getElementById('backToHomeBtn');
+
+            if (vHome) vHome.classList.add('hidden');
+            if (vConverter) vConverter.classList.add('hidden');
+            if (vCompare) vCompare.classList.add('hidden');
+            if (vXml) vXml.classList.add('hidden');
+
+            const inactivePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-orange-100 hover:text-white hover:bg-white/10';
+            const activePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#ea580c] text-white shadow-xs';
+
+            if (pHome) pHome.className = inactivePillClass;
+            if (pConverter) pConverter.className = inactivePillClass;
+            if (pCompare) pCompare.className = inactivePillClass;
+            if (pXml) pXml.className = inactivePillClass;
+
+            if (target === 'converter') {
+                if (vConverter) vConverter.classList.remove('hidden');
+                if (pConverter) pConverter.className = activePillClass;
+                if (backBtn) backBtn.classList.remove('hidden');
+            } else if (target === 'compare') {
+                if (vCompare) vCompare.classList.remove('hidden');
+                if (pCompare) pCompare.className = activePillClass;
+                if (backBtn) backBtn.classList.remove('hidden');
+            } else if (target === 'xml') {
+                if (vXml) vXml.classList.remove('hidden');
+                if (pXml) pXml.className = activePillClass;
+                if (backBtn) backBtn.classList.remove('hidden');
+            } else {
+                if (vHome) vHome.classList.remove('hidden');
+                if (pHome) pHome.className = activePillClass;
+                if (backBtn) backBtn.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.navigateTo = navigateTo;
+
+        // Inizializza le icone Lucide in sicurezza
+        function refreshIcons(rootEl) {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    if (rootEl) {
+                        window.lucide.createIcons({ root: rootEl });
+                    } else {
+                        window.lucide.createIcons();
+                    }
+                }
+            } catch (e) {
+                console.warn('Lucide init warning:', e);
+            }
+        }
+        refreshIcons();
 
         // =========================================================================
         // 1. GESTIONE NAVIGAZIONE TRA HOME, CONVERTITORE E CONFRONTO
@@ -1366,41 +1423,6 @@
 
         const viewXml = document.getElementById('viewXml');
 
-        function navigateTo(target) {
-            viewHome.classList.add('hidden');
-            viewConverter.classList.add('hidden');
-            viewCompare.classList.add('hidden');
-            viewXml.classList.add('hidden');
-
-            const inactivePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-orange-100 hover:text-white hover:bg-white/10';
-            const activePillClass = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#ea580c] text-white shadow-xs';
-
-            navPillHome.className = inactivePillClass;
-            navPillConverter.className = inactivePillClass;
-            navPillCompare.className = inactivePillClass;
-            navPillXml.className = inactivePillClass;
-
-            if (target === 'converter') {
-                viewConverter.classList.remove('hidden');
-                navPillConverter.className = activePillClass;
-                backToHomeBtn.classList.remove('hidden');
-            } else if (target === 'compare') {
-                viewCompare.classList.remove('hidden');
-                navPillCompare.className = activePillClass;
-                backToHomeBtn.classList.remove('hidden');
-            } else if (target === 'xml') {
-                viewXml.classList.remove('hidden');
-                navPillXml.className = activePillClass;
-                backToHomeBtn.classList.remove('hidden');
-            } else {
-                viewHome.classList.remove('hidden');
-                navPillHome.className = activePillClass;
-                backToHomeBtn.classList.add('hidden');
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         // =========================================================================
         // 2. SISTEMA NOTIFICHE TOAST E UTILITÀ CONDIVISE
         // =========================================================================
@@ -1414,7 +1436,7 @@
             toast.className = `${bgColor} text-[#faf6ee] px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto border border-white/15`;
             toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i><span>${message}</span>`;
             container.appendChild(toast);
-            lucide.createIcons({ root: toast });
+            refreshIcons(toast);
 
             requestAnimationFrame(() => {
                 toast.classList.remove('translate-y-2', 'opacity-0');
@@ -1885,7 +1907,7 @@
                 </div>
             `).join('');
 
-            lucide.createIcons({ root: activeCodeRulesList });
+            refreshIcons(activeCodeRulesList);
         }
 
         /**
@@ -2024,6 +2046,7 @@
                 btnRaw.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#28333a]/80 hover:text-[#28333a] transition-all';
             }
         }
+        window.switchConverterPreview = switchConverterPreview;
 
         // Eventi Dropzone Convertitore
         dropZone.addEventListener('click', () => fileInput.click());
@@ -2297,6 +2320,9 @@
                 // Colonne 4 e 5: DATE (se il flag 3 colonne è attivo, nel file Excel non ci sono date quindi partono vuote)
                 const excelCol3 = (!threeColsWithParent && dateMode === 'read_excel' && r[3]) ? normalizeDateValue(r[3].val, r[3]?.cellObj) : '';
                 const excelCol4 = (!threeColsWithParent && dateMode === 'read_excel' && r[4]) ? normalizeDateValue(r[4].val, r[4]?.cellObj) : '';
+                let finalCol3 = excelCol3;
+                let finalCol4 = excelCol4;
+                let col3Overridden = false;
                 let col4Overridden = false;
 
                 if (dateMode === 'overwrite_all') {
@@ -2529,6 +2555,7 @@
                 labelEl.textContent = 'Mostra dettagli';
             }
         }
+        window.togglePreExportValidatorPanel = togglePreExportValidatorPanel;
 
         function setValidatorFilter(filterMode) {
             currentValidatorFilter = filterMode;
@@ -2545,6 +2572,7 @@
 
             renderValidatorTable();
         }
+        window.setValidatorFilter = setValidatorFilter;
 
         function updatePreExportValidatorUI(dataRows) {
             const pill = document.getElementById('preExportStatusPill');
@@ -2664,6 +2692,10 @@
                 </div>
             `;
         }
+        window.inspectSpecificRow = inspectSpecificRow;
+        window.resetConverterFile = resetConverterFile;
+        window.removeCodeRule = removeCodeRule;
+        window.clearAllCodeRules = clearAllCodeRules;
 
         copyCsvBtn.addEventListener('click', () => {
             if (!generatedCsvString) return;
@@ -2922,6 +2954,7 @@
                 showToast(`File Slot ${slotNumber} rimosso.`, 'warning');
             }
         }
+        window.removeCompareSlot = removeCompareSlot;
 
         resetCompareBtn.addEventListener('click', () => {
             compareDataset1 = null;
@@ -3048,6 +3081,7 @@
             updateCompareFilterButtonsUI();
             renderCompareTable();
         }
+        window.setCompareFilter = setCompareFilter;
 
         function updateCompareFilterButtonsUI() {
             const btnAll = document.getElementById('filterDiffAll');
@@ -3216,14 +3250,87 @@
         // =========================================================================
         let xmlCurrentFileName = '';
         let xmlExtractedHeaders = [];
+        let xmlFieldMetaMap = new Map(); // fieldKey -> { key, parent, fieldName, isTextNode }
         let xmlExtractedRows = [];
         let xmlRandomSampleRows = [];
         let xmlExtractionMode = 'sample'; // 'sample' (5 righe casuali) | 'all' (tutte le righe)
-        let xmlSelectedFieldFilter = ''; // '' = tutti i campi, altrimenti nome esatto del campo selezionato
+        let xmlSelectedFieldFilter = ''; // '' = tutti i campi, altrimenti chiave o nome del campo selezionato
 
+        // Palette distinta per raggruppare visivamente i campi sotto ciascun elemento padre XML
+        const XML_PARENT_PALETTES = [
+            {
+                groupBg: 'bg-orange-700 text-white border-orange-900/30',
+                subHeaderBg: 'bg-orange-100/90 text-[#9a3412] border-orange-200',
+                cellBg: 'bg-orange-50/35'
+            },
+            {
+                groupBg: 'bg-[#28333a] text-orange-200 border-slate-900/40',
+                subHeaderBg: 'bg-slate-200/80 text-[#28333a] border-slate-300',
+                cellBg: 'bg-slate-50/50'
+            },
+            {
+                groupBg: 'bg-teal-800 text-teal-50 border-teal-950/30',
+                subHeaderBg: 'bg-teal-100/90 text-teal-950 border-teal-200',
+                cellBg: 'bg-teal-50/35'
+            },
+            {
+                groupBg: 'bg-indigo-800 text-indigo-50 border-indigo-950/30',
+                subHeaderBg: 'bg-indigo-100/90 text-indigo-950 border-indigo-200',
+                cellBg: 'bg-indigo-50/35'
+            },
+            {
+                groupBg: 'bg-amber-800 text-amber-50 border-amber-950/30',
+                subHeaderBg: 'bg-amber-100/90 text-amber-950 border-amber-200',
+                cellBg: 'bg-amber-50/35'
+            },
+            {
+                groupBg: 'bg-emerald-800 text-emerald-50 border-emerald-950/30',
+                subHeaderBg: 'bg-emerald-100/90 text-emerald-950 border-emerald-200',
+                cellBg: 'bg-emerald-50/35'
+            },
+            {
+                groupBg: 'bg-rose-800 text-rose-50 border-rose-950/30',
+                subHeaderBg: 'bg-rose-100/90 text-rose-950 border-rose-200',
+                cellBg: 'bg-rose-50/35'
+            },
+            {
+                groupBg: 'bg-cyan-800 text-cyan-50 border-cyan-950/30',
+                subHeaderBg: 'bg-cyan-100/90 text-cyan-950 border-cyan-200',
+                cellBg: 'bg-cyan-50/35'
+            }
+        ];
+
+        function getXmlParentPalette(parentName) {
+            const key = String(parentName || 'GENERALE');
+            let hash = 0;
+            for (let i = 0; i < key.length; i++) {
+                hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+            }
+            const idx = Math.abs(hash) % XML_PARENT_PALETTES.length;
+            return XML_PARENT_PALETTES[idx];
+        }
+
+        function getXmlFieldDisplayLabel(fieldKey) {
+            const meta = xmlFieldMetaMap.get(fieldKey);
+            if (!meta) {
+                const parts = String(fieldKey).split('.');
+                return parts.length > 1 ? parts.slice(1).join('.') : String(fieldKey);
+            }
+            return meta.fieldName;
+        }
+
+        function getXmlFieldParent(fieldKey) {
+            const meta = xmlFieldMetaMap.get(fieldKey);
+            if (!meta) {
+                const parts = String(fieldKey).split('.');
+                return parts.length > 1 ? parts[0] : 'RADICE';
+            }
+            return meta.parent;
+        }
+
+        // Eventi Dropzone XML
         const xmlDropZone = document.getElementById('xmlDropZone');
         const xmlFileInput = document.getElementById('xmlFileInput');
-        const loadXmlDemoBtn = document.getElementById('loadXmlDemoBtn');
         const xmlFileInfoBar = document.getElementById('xmlFileInfoBar');
         const xmlLoadedFileName = document.getElementById('xmlLoadedFileName');
         const xmlLoadedFileMeta = document.getElementById('xmlLoadedFileMeta');
@@ -3233,6 +3340,7 @@
         const xmlResultsSection = document.getElementById('xmlResultsSection');
         const xmlOutputFileName = document.getElementById('xmlOutputFileName');
         const exportXmlXlsxBtn = document.getElementById('exportXmlXlsxBtn');
+        const loadXmlDemoBtn = document.getElementById('loadXmlDemoBtn');
 
         xmlDropZone.addEventListener('click', () => xmlFileInput.click());
         xmlDropZone.addEventListener('dragover', (e) => {
@@ -3253,12 +3361,6 @@
             }
         });
 
-        xmlIncludeFullPath.addEventListener('change', () => {
-            if (xmlExtractedRows.length > 0) {
-                renderXmlTable();
-            }
-        });
-
         xmlSearchInput.addEventListener('input', () => {
             if (xmlExtractedRows.length > 0) {
                 renderXmlTable();
@@ -3271,16 +3373,20 @@
 
         /**
          * Filtra i nomi di campo XML controllando che tutte le parole/lettere digitate
-         * siano presenti nel nome del campo (anche in mezzo al nome o dopo un punto/underscore).
+         * siano presenti nel nome del campo o nel relativo campo padre (anche in mezzo al nome).
          */
         function getMatchingXmlFields(queryText) {
             const q = String(queryText || '').trim().toLowerCase();
             if (!q) return xmlExtractedHeaders;
 
             const tokens = q.split(/\s+/).filter(Boolean);
-            return xmlExtractedHeaders.filter((fieldName) => {
-                const lowerField = fieldName.toLowerCase();
-                return tokens.every((tok) => lowerField.includes(tok));
+            return xmlExtractedHeaders.filter((fieldKey) => {
+                const displayName = getXmlFieldDisplayLabel(fieldKey).toLowerCase();
+                const parentName = getXmlFieldParent(fieldKey).toLowerCase();
+                const fullKey = String(fieldKey).toLowerCase();
+                return tokens.every((tok) =>
+                    displayName.includes(tok) || parentName.includes(tok) || fullKey.includes(tok)
+                );
             });
         }
 
@@ -3301,18 +3407,23 @@
             if (matches.length === 0) {
                 html += `<div class="px-3.5 py-3 text-xs text-[#28333a]/65 italic">Nessun nome campo corrisponde a "${escapeHtml(xmlFieldFilterInput.value)}".</div>`;
             } else {
-                html += matches.map((fieldName) => {
-                    const isSelected = xmlSelectedFieldFilter === fieldName;
+                html += matches.map((fieldKey) => {
+                    const isSelected = xmlSelectedFieldFilter === fieldKey;
+                    const displayName = getXmlFieldDisplayLabel(fieldKey);
+                    const parentName = getXmlFieldParent(fieldKey);
                     const rowClass = isSelected
                         ? 'bg-orange-100 text-[#9a3412] font-bold'
                         : 'text-[#28333a] hover:bg-[#faf6ee] font-mono';
                     return `
                         <button
                             type="button"
-                            onclick="selectXmlFieldFilter(${JSON.stringify(fieldName)})"
+                            onclick="selectXmlFieldFilter(${JSON.stringify(fieldKey)})"
                             class="w-full text-left px-3.5 py-2 text-xs flex items-center justify-between gap-2 transition-colors ${rowClass}"
                         >
-                            <span class="font-mono truncate">${escapeHtml(fieldName)}</span>
+                            <span class="font-mono truncate">
+                                <strong>${escapeHtml(displayName)}</strong>
+                                <span class="text-[10px] opacity-65 ml-1.5">[${escapeHtml(parentName)}]</span>
+                            </span>
                             ${isSelected ? '<i data-lucide="check" class="w-3.5 h-3.5 text-[#ea580c] shrink-0"></i>' : ''}
                         </button>
                     `;
@@ -3332,15 +3443,17 @@
                 xmlFieldDropdownMenu.classList.add('hidden');
             }
         }
+        window.toggleXmlFieldDropdown = toggleXmlFieldDropdown;
 
-        function selectXmlFieldFilter(fieldName) {
-            xmlSelectedFieldFilter = fieldName || '';
-            xmlFieldFilterInput.value = xmlSelectedFieldFilter;
+        function selectXmlFieldFilter(fieldKey) {
+            xmlSelectedFieldFilter = fieldKey || '';
+            xmlFieldFilterInput.value = xmlSelectedFieldFilter ? getXmlFieldDisplayLabel(xmlSelectedFieldFilter) : '';
             xmlFieldClearBtn.classList.toggle('hidden', !xmlSelectedFieldFilter && !xmlFieldFilterInput.value.trim());
             xmlFieldDropdownMenu.classList.add('hidden');
             updateXmlActiveFieldBadge();
             renderXmlTable();
         }
+        window.selectXmlFieldFilter = selectXmlFieldFilter;
 
         function clearXmlFieldFilter() {
             xmlSelectedFieldFilter = '';
@@ -3352,13 +3465,19 @@
                 renderXmlFieldDropdown();
             }
         }
+        window.clearXmlFieldFilter = clearXmlFieldFilter;
+        window.resetXmlFile = resetXmlFile;
+        window.setXmlExtractionMode = setXmlExtractionMode;
+        window.resampleXmlRows = resampleXmlRows;
 
         function updateXmlActiveFieldBadge() {
             const badge = document.getElementById('xmlActiveFieldBadge');
             const typedQuery = xmlFieldFilterInput.value.trim();
 
             if (xmlSelectedFieldFilter) {
-                badge.textContent = `Campo: ${xmlSelectedFieldFilter}`;
+                const label = getXmlFieldDisplayLabel(xmlSelectedFieldFilter);
+                const parent = getXmlFieldParent(xmlSelectedFieldFilter);
+                badge.textContent = `Campo: ${label} (${parent})`;
                 badge.className = 'px-2.5 py-1 rounded-lg font-mono font-bold bg-[#ea580c] text-white';
             } else if (typedQuery) {
                 const matchCount = getMatchingXmlFields(typedQuery).length;
@@ -3417,6 +3536,7 @@
         function resetXmlFile() {
             xmlCurrentFileName = '';
             xmlExtractedHeaders = [];
+            xmlFieldMetaMap = new Map();
             xmlExtractedRows = [];
             xmlRandomSampleRows = [];
             xmlExtractionMode = 'sample';
@@ -3432,6 +3552,7 @@
             xmlOptionsBar.classList.add('hidden');
             document.getElementById('xmlFieldFilterBar').classList.add('hidden');
             xmlResultsSection.classList.add('hidden');
+            document.getElementById('xmlGroupTableHead').innerHTML = '';
             document.getElementById('xmlTableHead').innerHTML = '';
             document.getElementById('xmlTableBody').innerHTML = '';
 
@@ -3523,15 +3644,32 @@
             }
 
             const orderedFieldSet = new Set();
+            const fieldMetaMap = new Map();
             const records = [];
+
+            function registerField(parentTag, rawName, isTextNode) {
+                const key = `${parentTag}::${isTextNode ? '#valore' : rawName}`;
+                const cleanName = isTextNode
+                    ? (rawName === 'valore' ? 'valore' : rawName)
+                    : rawName;
+                if (!fieldMetaMap.has(key)) {
+                    fieldMetaMap.set(key, {
+                        key,
+                        parent: parentTag,
+                        fieldName: cleanName,
+                        isTextNode
+                    });
+                }
+                orderedFieldSet.add(key);
+                return key;
+            }
 
             function collectElementFields(el, targetObj) {
                 if (el.attributes && el.attributes.length > 0) {
                     for (let i = 0; i < el.attributes.length; i++) {
                         const attr = el.attributes[i];
-                        const fieldName = `${el.tagName}.${attr.name}`;
-                        targetObj[fieldName] = String(attr.value ?? '').trim();
-                        orderedFieldSet.add(fieldName);
+                        const fieldKey = registerField(el.tagName, attr.name, false);
+                        targetObj[fieldKey] = String(attr.value ?? '').trim();
                     }
                 }
 
@@ -3540,9 +3678,8 @@
                 if (childElements.length === 0) {
                     const textVal = String(el.textContent ?? '').trim();
                     if (textVal !== '') {
-                        const fieldName = `${el.tagName}.valore`;
-                        targetObj[fieldName] = textVal;
-                        orderedFieldSet.add(fieldName);
+                        const fieldKey = registerField(el.tagName, 'valore', true);
+                        targetObj[fieldKey] = textVal;
                     }
                 }
             }
@@ -3576,6 +3713,7 @@
 
             xmlCurrentFileName = fileName;
             xmlExtractedHeaders = Array.from(orderedFieldSet);
+            xmlFieldMetaMap = fieldMetaMap;
             xmlExtractedRows = records;
             xmlRandomSampleRows = pickRandomXmlSample(records, 5);
             xmlExtractionMode = 'sample';
@@ -3602,7 +3740,6 @@
         }
 
         function getVisibleXmlHeaders() {
-            const includePath = xmlIncludeFullPath.checked;
             let activeFields = [];
 
             if (xmlSelectedFieldFilter) {
@@ -3613,66 +3750,113 @@
                 activeFields = [...xmlExtractedHeaders];
             }
 
-            return includePath ? ['PERCORSO_XML', ...activeFields] : activeFields;
+            return {
+                fields: activeFields
+            };
+        }
+
+        /**
+         * Raggruppa i campi visibili in blocchi contigui per campo padre (es. PERIODO -> [anno, mese, flussi])
+         * così che la riga superiore dell'intestazione abbracci i rispettivi campi tramite colspan.
+         */
+        function buildXmlParentGroups(fields) {
+            const groups = [];
+            fields.forEach((fieldKey) => {
+                const parentName = getXmlFieldParent(fieldKey);
+                const lastGroup = groups[groups.length - 1];
+                if (lastGroup && lastGroup.parent === parentName) {
+                    lastGroup.fields.push(fieldKey);
+                } else {
+                    groups.push({
+                        parent: parentName,
+                        fields: [fieldKey],
+                        palette: getXmlParentPalette(parentName)
+                    });
+                }
+            });
+            return groups;
         }
 
         function renderXmlTable() {
+            const groupThead = document.getElementById('xmlGroupTableHead');
             const thead = document.getElementById('xmlTableHead');
             const tbody = document.getElementById('xmlTableBody');
             const limitLabel = document.getElementById('xmlPreviewLimitLabel');
 
             const sourceRecords = getActiveXmlRecords();
-            const visibleHeaders = getVisibleXmlHeaders();
+            const { fields: visibleFields } = getVisibleXmlHeaders();
             const query = xmlSearchInput.value.trim().toLowerCase();
 
             document.getElementById('xmlStatCols').textContent = xmlSelectedFieldFilter || xmlFieldFilterInput.value.trim()
-                ? `${visibleHeaders.filter(h => h !== 'PERCORSO_XML').length}/${xmlExtractedHeaders.length}`
+                ? `${visibleFields.length}/${xmlExtractedHeaders.length}`
                 : xmlExtractedHeaders.length.toLocaleString('it-IT');
 
             const filtered = sourceRecords.filter((rec) => {
                 if (!query) return true;
-                const pathMatch = rec.path.toLowerCase().includes(query);
-                const fieldMatch = visibleHeaders.some((h) => {
-                    if (h === 'PERCORSO_XML') return false;
-                    return String(rec.data[h] ?? '').toLowerCase().includes(query);
-                });
-                return pathMatch || fieldMatch;
+                return visibleFields.some((fieldKey) =>
+                    String(rec.data[fieldKey] ?? '').toLowerCase().includes(query)
+                );
             });
 
             document.getElementById('xmlStatFiltered').textContent = filtered.length.toLocaleString('it-IT');
 
-            if (visibleHeaders.length === 0) {
+            if (visibleFields.length === 0) {
+                groupThead.innerHTML = '';
                 thead.innerHTML = '';
                 tbody.innerHTML = `<tr><td class="py-8 px-4 text-center text-[#28333a]/65 font-sans text-sm">Nessun campo corrisponde al filtro selezionato.</td></tr>`;
                 limitLabel.textContent = '0 colonne';
                 return;
             }
 
-            thead.innerHTML = `<th class="py-2.5 px-3 text-[#28333a]/50 font-normal w-10">#</th>` +
-                visibleHeaders.map((h) => `<th class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(h)}</th>`).join('');
+            const parentGroups = buildXmlParentGroups(visibleFields);
 
+            const totalColumnsCount = visibleFields.length;
             const previewLimit = 150;
             const rowsToShow = filtered.slice(0, previewLimit);
             limitLabel.textContent = filtered.length > previewLimit
-                ? `Anteprima prime ${previewLimit} di ${filtered.length} righe (${visibleHeaders.length} col.)`
-                : `${filtered.length} ${filtered.length === 1 ? 'riga' : 'righe'} • ${visibleHeaders.length} ${visibleHeaders.length === 1 ? 'colonna' : 'colonne'}`;
+                ? `Anteprima prime ${previewLimit} di ${filtered.length} righe (${visibleFields.length} campi • ${parentGroups.length} gruppi padre)`
+                : `${filtered.length} ${filtered.length === 1 ? 'riga' : 'righe'} • ${visibleFields.length} ${visibleFields.length === 1 ? 'campo' : 'campi'} • ${parentGroups.length} ${parentGroups.length === 1 ? 'gruppo padre' : 'gruppi padre'}`;
+
+            // Riga superiore: direttamente i campi padre sopra i rispettivi campi
+            const groupRowHtml = parentGroups.map((grp) => {
+                return `<th colspan="${grp.fields.length}" class="py-2 px-3 ${grp.palette.groupBg} border-r border-white/20 text-center whitespace-nowrap">
+                    ${escapeHtml(grp.parent)}
+                </th>`;
+            }).join('');
+
+            groupThead.innerHTML = groupRowHtml;
+
+            // Seconda riga intestazione: direttamente i nomi dei campi sotto i rispettivi campi padre
+            const subHeaderHtml = parentGroups.map((grp) => {
+                return grp.fields.map((fieldKey) => {
+                    const label = getXmlFieldDisplayLabel(fieldKey);
+                    return `<th class="py-2 px-3 ${grp.palette.subHeaderBg} border-r border-black/10 whitespace-nowrap">${escapeHtml(label)}</th>`;
+                }).join('');
+            }).join('');
+
+            thead.innerHTML = subHeaderHtml;
 
             if (rowsToShow.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${visibleHeaders.length + 1}" class="py-8 px-4 text-center text-[#28333a]/65 font-sans text-sm">Nessun record corrisponde al testo di ricerca.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${totalColumnsCount}" class="py-8 px-4 text-center text-[#28333a]/65 font-sans text-sm">Nessun record corrisponde al testo di ricerca.</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = rowsToShow.map((rec, idx) => {
-                const cellsHtml = visibleHeaders.map((h) => {
-                    const val = h === 'PERCORSO_XML' ? rec.path : String(rec.data[h] ?? '');
+            // Mappa campo -> palette del gruppo padre per colorare le celle in modo coerente
+            const fieldPaletteMap = new Map();
+            parentGroups.forEach((grp) => {
+                grp.fields.forEach((fieldKey) => fieldPaletteMap.set(fieldKey, grp.palette));
+            });
+
+            tbody.innerHTML = rowsToShow.map((rec) => {
+                const rowCellsHtml = visibleFields.map((fieldKey) => {
+                    const val = String(rec.data[fieldKey] ?? '');
                     const isEmpty = val === '';
-                    return `<td class="py-2 px-3 whitespace-nowrap ${isEmpty ? 'text-[#28333a]/30 italic' : 'text-[#28333a]'}">${isEmpty ? '-' : escapeHtml(val)}</td>`;
+                    const pal = fieldPaletteMap.get(fieldKey);
+                    const tintClass = pal ? pal.cellBg : '';
+                    return `<td class="py-2 px-3 ${tintClass} border-r border-[#f3ebd9] whitespace-nowrap ${isEmpty ? 'text-[#28333a]/30 italic' : 'text-[#28333a]'}">${isEmpty ? '-' : escapeHtml(val)}</td>`;
                 }).join('');
 
-                return `<tr class="hover:bg-[#faf6ee] transition-colors">
-                    <td class="py-2 px-3 text-[#28333a]/50 select-none">${idx + 1}</td>
-                    ${cellsHtml}
-                </tr>`;
+                return `<tr class="hover:bg-orange-50/40 transition-colors">${rowCellsHtml}</tr>`;
             }).join('');
         }
 
@@ -3683,8 +3867,8 @@
                 return;
             }
 
-            const headers = getVisibleXmlHeaders();
-            if (headers.length === 0) {
+            const { fields: visibleFields } = getVisibleXmlHeaders();
+            if (visibleFields.length === 0) {
                 showToast('Nessun campo selezionato per l\'esportazione.', 'warning');
                 return;
             }
@@ -3692,12 +3876,9 @@
             const query = xmlSearchInput.value.trim().toLowerCase();
             const recordsToExport = sourceRecords.filter((rec) => {
                 if (!query) return true;
-                const pathMatch = rec.path.toLowerCase().includes(query);
-                const fieldMatch = headers.some((h) => {
-                    if (h === 'PERCORSO_XML') return false;
-                    return String(rec.data[h] ?? '').toLowerCase().includes(query);
-                });
-                return pathMatch || fieldMatch;
+                return visibleFields.some((fieldKey) =>
+                    String(rec.data[fieldKey] ?? '').toLowerCase().includes(query)
+                );
             });
 
             if (recordsToExport.length === 0) {
@@ -3705,14 +3886,52 @@
                 return;
             }
 
-            const aoa = [headers];
+            const parentGroups = buildXmlParentGroups(visibleFields);
+
+            // Riga 1 Excel: direttamente i campi padre sopra i relativi campi
+            const groupHeaderRow = [];
+            // Riga 2 Excel: direttamente i nomi dei campi
+            const fieldHeaderRow = [];
+
+            parentGroups.forEach((grp) => {
+                grp.fields.forEach((fieldKey, idx) => {
+                    groupHeaderRow.push(idx === 0 ? grp.parent : '');
+                    fieldHeaderRow.push(getXmlFieldDisplayLabel(fieldKey));
+                });
+            });
+
+            const aoa = [groupHeaderRow, fieldHeaderRow];
             recordsToExport.forEach((rec) => {
-                const row = headers.map((h) => (h === 'PERCORSO_XML' ? rec.path : String(rec.data[h] ?? '')));
+                const row = [];
+                visibleFields.forEach((fieldKey) => {
+                    row.push(String(rec.data[fieldKey] ?? ''));
+                });
                 aoa.push(row);
             });
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-            ws['!cols'] = headers.map((h) => ({ wch: Math.min(Math.max(h.length + 4, 14), 42) }));
+
+            // Unione celle orizzontale (merges) per i gruppi padre sul foglio Excel
+            const merges = [];
+            let colCursor = 0;
+            parentGroups.forEach((grp) => {
+                if (grp.fields.length > 1) {
+                    merges.push({
+                        s: { r: 0, c: colCursor },
+                        e: { r: 0, c: colCursor + grp.fields.length - 1 }
+                    });
+                }
+                colCursor += grp.fields.length;
+            });
+            if (merges.length > 0) {
+                ws['!merges'] = merges;
+            }
+
+            ws['!cols'] = fieldHeaderRow.map((h, i) => {
+                const g = groupHeaderRow[i] || '';
+                const maxLen = Math.max(String(h).length, String(g).length);
+                return { wch: Math.min(Math.max(maxLen + 4, 14), 44) };
+            });
 
             const wbOut = XLSX.utils.book_new();
             const sheetLabel = xmlExtractionMode === 'all' ? 'Dati_XML_Completi' : 'Campione_5_Righe_XML';
